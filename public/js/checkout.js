@@ -37,9 +37,10 @@
         if (itemsList) {
           itemsList.innerHTML = items.map(item => `
             <div class="checkout-preview-item" data-testid="checkout-item-${item.id}">
+              <span class="co-thumb" aria-hidden="true">${window.NovaProducts && window.NovaProducts.getArt ? window.NovaProducts.getArt(item.id) : ''}</span>
               <div>
                 <strong>${item.title}</strong>
-                <span style="color:#64748b;font-size:0.82rem;display:block;">Qty: ${item.quantity}</span>
+                <span class="co-qty">Qty: ${item.quantity}</span>
               </div>
               <div>${window.NovaApp.formatCurrency(item.price * item.quantity)}</div>
             </div>
@@ -76,11 +77,11 @@
           } else if (radio.value === 'paypal') {
             cardFields.classList.add('d-none');
             paymentNote.classList.remove('d-none');
-            paymentNote.textContent = 'ℹ️ You will be redirected to the secure PayPal test gateway upon placing the order.';
+            paymentNote.innerHTML = window.NovaApp.icon('info') + '<span>You will be redirected to the secure PayPal test gateway upon placing the order.</span>';
           } else if (radio.value === 'cod') {
             cardFields.classList.add('d-none');
             paymentNote.classList.remove('d-none');
-            paymentNote.textContent = '💵 Cash will be collected upon parcel delivery. Please prepare exact tender.';
+            paymentNote.innerHTML = window.NovaApp.icon('cash') + '<span>Cash will be collected upon parcel delivery. Please prepare exact tender.</span>';
           }
         });
       });

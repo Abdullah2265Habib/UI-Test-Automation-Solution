@@ -1,0 +1,76 @@
+name: UI tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.browser }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        browser: [chromium, firefox, webkit]
+        include:
+          - os: windows-latest
+            browser: chromium
+    defaults:
+      run:
+        working-directory: automation
+    env:
+      # Real Redis on Linux runners (service container below); fakeredis elsewhere.
+      REDIS_MODE: ${{ matrix.os == 'ubuntu-latest' && 'real' || 'fake' }}
+    services:
+      redis:
+        image: ${{ matrix.os == 'ubuntu-latest' && 'redis:7' || '' }}
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Install the browser
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Seed test data
+        run: python scripts/seed_test_data.py
+      - name: Run the suite
+        run: python -m pytest --browser ${{ matrix.browser }} --alluredir reports/allure-results
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.os }}-${{ matrix.browser }}
+          path: automation/reports/allure-results
+
+  report:
+    name: Allure report
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: allure-results-*
+          path: automation/reports/allure-results
+          merge-multiple: true
+      - name: Generate the report
+        working-directory: automation
+        run: npx --yes allure@3 generate reports/allure-results --output reports/allure-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: automation/reports/allure-report

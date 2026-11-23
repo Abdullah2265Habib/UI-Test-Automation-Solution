@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - Secure Checkout</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>NovaStore — Secure Checkout</title>
+  <meta name="theme-color" content="#1F1F1E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Simplified Checkout Header -->
   <header class="checkout-header">
     <div class="container checkout-nav">
       <a href="/index.html" class="brand-logo" data-testid="nav-brand">
-        <span class="logo-icon">⚡</span> NovaStore
+        <span class="logo-mark" aria-hidden="true"></span> NovaStore
       </a>
-      <div class="checkout-steps" data-testid="checkout-stepper">
-        <span class="step active" data-testid="step-shipping">1. Shipping</span>
-        <span class="step active" data-testid="step-payment">2. Payment</span>
-        <span class="step" id="stepIndicatorConfirm" data-testid="step-confirmation">3. Review</span>
+      <div class="checkout-steps" data-testid="checkout-stepper" aria-label="Checkout progress">
+        <span class="step active" data-step="1" data-testid="step-shipping">Shipping</span>
+        <span class="step active" data-step="2" data-testid="step-payment">Payment</span>
+        <span class="step" data-step="3" id="stepIndicatorConfirm" data-testid="step-confirmation">Review</span>
       </div>
-      <a href="/cart.html" class="link-back-cart" data-testid="link-back-to-cart">&larr; Return to Cart</a>
+      <a href="/cart.html" class="link-back-cart" data-testid="link-back-to-cart"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span class="back-label">Return to Cart</span></a>
     </div>
   </header>
 
-  <main class="container page-content">
+  <main id="main" class="container page-content">
     
     <!-- Order Placed Success Confirmation Screen -->
     <div id="orderSuccessScreen" class="order-confirmation-box d-none" data-testid="order-success-screen">
-      <div class="success-icon">🎉</div>
+      <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
       <h2 data-testid="order-success-message">Order Placed Successfully!</h2>
-      <p>Thank you for testing with NovaStore. A confirmation email with receipt details has been dispatched.</p>
+      <p>Thank you for your order. A confirmation email with your receipt is on its way.</p>
       
       <div class="order-receipt-card" data-testid="order-receipt-card">
         <div class="receipt-row">
@@ -71,16 +74,16 @@
           
           <!-- Shipping Address Panel -->
           <div class="checkout-card" data-testid="checkout-shipping-card">
-            <h3>1. Shipping Information</h3>
+            <h3><span class="step-num" aria-hidden="true">1</span> Shipping Information</h3>
             
             <div class="form-row-2">
               <div class="form-group">
                 <label for="shippingFirstName">First Name *</label>
                 <input 
                   type="text" 
-                  id="shippingFirstName" 
+                  id="shippingFirstName" autocomplete="given-name" 
                   name="firstName" 
-                  placeholder="Jane" 
+                  placeholder="e.g. Jane" 
                   data-testid="input-first-name"
                   required
                 >
@@ -90,9 +93,9 @@
                 <label for="shippingLastName">Last Name *</label>
                 <input 
                   type="text" 
-                  id="shippingLastName" 
+                  id="shippingLastName" autocomplete="family-name" 
                   name="lastName" 
-                  placeholder="Doe" 
+                  placeholder="e.g. Doe" 
                   data-testid="input-last-name"
                   required
                 >
@@ -105,9 +108,9 @@
                 <label for="shippingEmail">Email Address *</label>
                 <input 
                   type="email" 
-                  id="shippingEmail" 
+                  id="shippingEmail" autocomplete="email" 
                   name="email" 
-                  placeholder="jane.doe@example.com" 
+                  placeholder="e.g. jane.doe@example.com" 
                   data-testid="input-shipping-email"
                   required
                 >
@@ -117,9 +120,9 @@
                 <label for="shippingPhone">Phone Number *</label>
                 <input 
                   type="tel" 
-                  id="shippingPhone" 
+                  id="shippingPhone" autocomplete="tel" 
                   name="phone" 
-                  placeholder="+1 (555) 019-2834" 
+                  placeholder="e.g. +1 (555) 019-2834" 
                   data-testid="input-shipping-phone"
                   required
                 >
@@ -131,9 +134,9 @@
               <label for="shippingAddress">Street Address *</label>
               <input 
                 type="text" 
-                id="shippingAddress" 
+                id="shippingAddress" autocomplete="street-address" 
                 name="address" 
-                placeholder="123 Main Street, Apt 4B" 
+                placeholder="e.g. 123 Main Street, Apt 4B" 
                 data-testid="input-shipping-address"
                 required
               >
@@ -145,9 +148,9 @@
                 <label for="shippingCity">City *</label>
                 <input 
                   type="text" 
-                  id="shippingCity" 
+                  id="shippingCity" autocomplete="address-level2" 
                   name="city" 
-                  placeholder="San Francisco" 
+                  placeholder="e.g. San Francisco" 
                   data-testid="input-shipping-city"
                   required
                 >
@@ -157,9 +160,9 @@
                 <label for="shippingState">State / Province *</label>
                 <input 
                   type="text" 
-                  id="shippingState" 
+                  id="shippingState" autocomplete="address-level1" 
                   name="state" 
-                  placeholder="CA" 
+                  placeholder="e.g. CA" 
                   data-testid="input-shipping-state"
                   required
                 >
@@ -169,9 +172,9 @@
                 <label for="shippingZip">Postal / ZIP Code *</label>
                 <input 
                   type="text" 
-                  id="shippingZip" 
+                  id="shippingZip" autocomplete="postal-code" 
                   name="zip" 
-                  placeholder="94103" 
+                  placeholder="e.g. 94103" 
                   data-testid="input-shipping-zip"
                   required
                 >
@@ -194,13 +197,13 @@
 
           <!-- Payment Options Panel -->
           <div class="checkout-card" data-testid="checkout-payment-card">
-            <h3>2. Payment Method</h3>
+            <h3><span class="step-num" aria-hidden="true">2</span> Payment Method</h3>
 
-            <div class="payment-methods-grid">
+            <div class="payment-methods-grid" role="radiogroup" aria-label="Payment method">
               <label class="payment-method-option">
                 <input type="radio" name="paymentMethod" value="card" checked data-testid="radio-payment-card">
                 <span class="method-box">
-                  <span class="method-icon">💳</span>
+                  <span class="method-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-card"></use></svg></span>
                   <span class="method-name">Credit Card</span>
                 </span>
               </label>
@@ -208,7 +211,7 @@
               <label class="payment-method-option">
                 <input type="radio" name="paymentMethod" value="paypal" data-testid="radio-payment-paypal">
                 <span class="method-box">
-                  <span class="method-icon">🅿️</span>
+                  <span class="method-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
                   <span class="method-name">PayPal</span>
                 </span>
               </label>
@@ -216,7 +219,7 @@
               <label class="payment-method-option">
                 <input type="radio" name="paymentMethod" value="cod" data-testid="radio-payment-cod">
                 <span class="method-box">
-                  <span class="method-icon">💵</span>
+                  <span class="method-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-cash"></use></svg></span>
                   <span class="method-name">Cash on Delivery</span>
                 </span>
               </label>
@@ -228,9 +231,9 @@
                 <label for="cardName">Cardholder Name *</label>
                 <input 
                   type="text" 
-                  id="cardName" 
+                  id="cardName" autocomplete="cc-name" 
                   name="cardName" 
-                  placeholder="Jane Doe" 
+                  placeholder="e.g. Jane Doe" 
                   data-testid="input-card-name"
                   required
                 >
@@ -241,9 +244,9 @@
                 <label for="cardNumber">Card Number *</label>
                 <input 
                   type="text" 
-                  id="cardNumber" 
+                  id="cardNumber" autocomplete="cc-number" inputmode="numeric" 
                   name="cardNumber" 
-                  placeholder="4532 0000 0000 0000" 
+                  placeholder="e.g. 4532 0000 0000 0000" 
                   maxlength="19"
                   data-testid="input-card-number"
                   required
@@ -256,9 +259,9 @@
                   <label for="cardExpiry">Expiration (MM/YY) *</label>
                   <input 
                     type="text" 
-                    id="cardExpiry" 
+                    id="cardExpiry" autocomplete="cc-exp" 
                     name="cardExpiry" 
-                    placeholder="12/28" 
+                    placeholder="e.g. 12/28" 
                     maxlength="5"
                     data-testid="input-card-expiry"
                     required
@@ -269,9 +272,9 @@
                   <label for="cardCvv">Security Code (CVV) *</label>
                   <input 
                     type="password" 
-                    id="cardCvv" 
+                    id="cardCvv" autocomplete="cc-csc" inputmode="numeric" 
                     name="cardCvv" 
-                    placeholder="123" 
+                    placeholder="e.g. 123" 
                     maxlength="4"
                     data-testid="input-card-cvv"
                     required
@@ -288,16 +291,16 @@
           </div>
 
           <!-- Checkout Global Error Alert -->
-          <div id="checkoutErrorAlert" class="alert alert-danger d-none" data-testid="checkout-error-alert"></div>
+          <div id="checkoutErrorAlert" class="alert alert-danger d-none" data-testid="checkout-error-alert" role="alert"></div>
 
           <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnPlaceOrder" data-testid="btn-place-order">
-            Complete & Place Order
+            Complete &amp; Place Order
           </button>
         </form>
       </div>
 
       <!-- Checkout Order Items Sidebar -->
-      <aside class="checkout-sidebar">
+      <aside class="checkout-sidebar" aria-label="Order summary">
         <div class="summary-card" data-testid="checkout-summary-card">
           <h3>Your Order Summary</h3>
           <div id="checkoutItemsList" class="checkout-items-preview" data-testid="checkout-items-preview">
@@ -341,7 +344,7 @@
     </div>
   </footer>
 
-  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+  <div id="toastContainer" class="toast-container" data-testid="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="/js/app.js"></script>

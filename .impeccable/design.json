@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T00:00:00Z",
+  "title": "Design System: NovaStore",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": { "role": "primary", "displayName": "Signal Orange", "tonalRamp": ["#3A1405", "#5E200A", "#86300F", "#B03D13", "#C8481A", "#E0703F", "#EFA684", "#F6DFD4"] },
+      "status-green": { "role": "secondary", "displayName": "Status Green", "tonalRamp": ["#102A19", "#1A4228", "#2B6A41", "#3E8E5A", "#5BA876", "#8FD0A3", "#BFE2CA", "#DDEBDF"] },
+      "charcoal-body": { "role": "neutral", "displayName": "Charcoal Body", "tonalRamp": ["#161615", "#1F1F1E", "#2B2A28", "#3D3C39", "#5E5C57", "#8E8A82", "#CACAC5", "#F5F5F3"] },
+      "appliance-grey": { "role": "neutral", "displayName": "Appliance Grey" },
+      "aluminium": { "role": "neutral", "displayName": "Aluminium" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home hero headline only." },
+      "data": { "displayName": "Data", "purpose": "Spec tables, cart columns and totals; tabular figures." }
+    },
+    "shadows": [
+      { "name": "key", "value": "0 1px 0 rgba(0,0,0,0.10), 0 2px 4px -1px rgba(31,31,30,0.18)", "purpose": "Moulded key cap at rest." },
+      { "name": "key-pressed", "value": "0 1px 1px rgba(31,31,30,0.12)", "purpose": "Key while pressed (with translateY(2px))." },
+      { "name": "panel", "value": "0 1px 2px rgba(31,31,30,0.06), 0 8px 24px -12px rgba(31,31,30,0.22)", "purpose": "Lifted panels: filters, cart, checkout, auth." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions." },
+      { "name": "fast", "value": "120ms", "purpose": "Key press travel." },
+      { "name": "medium", "value": "220ms", "purpose": "Colour and border changes." },
+      { "name": "object-settle", "value": "900ms", "purpose": "Single hero object entrance; transform only, content visible by default." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "400px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "860px" },
+      { "name": "xl", "value": "1080px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Key",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single orange action on a screen.",
+      "html": "<button class=\"ds-key ds-key-primary\">Add to Cart</button>",
+      "css": ".ds-key { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 24px; border-radius:6px; border:1px solid #BEBAB1; background:#F5F5F3; color:#1F1F1E; font:600 16px 'Hanken Grotesk', Arial, sans-serif; box-shadow:0 1px 0 rgba(0,0,0,.10), 0 2px 4px -1px rgba(31,31,30,.18); transition:transform 120ms cubic-bezier(.16,1,.3,1), box-shadow 120ms, background-color 220ms; cursor:pointer; } .ds-key-primary { background:#C8481A; border-color:#C8481A; color:#fff; } .ds-key-primary:hover { background:#B03D13; border-color:#B03D13; } .ds-key:active { transform:translateY(2px); box-shadow:0 1px 1px rgba(31,31,30,.12); } .ds-key:focus-visible { outline:2px solid #1F1F1E; outline-offset:2px; }"
+    },
+    {
+      "name": "Aluminium Key",
+      "kind": "button",
+      "refersTo": "button-key",
+      "description": "Default secondary action.",
+      "html": "<button class=\"ds-key2\">Apply</button>",
+      "css": ".ds-key2 { min-height:44px; padding:0 24px; border-radius:6px; border:1px solid #BEBAB1; background:#F5F5F3; color:#1F1F1E; font:600 16px 'Hanken Grotesk', Arial, sans-serif; box-shadow:0 1px 0 rgba(0,0,0,.10), 0 2px 4px -1px rgba(31,31,30,.18); cursor:pointer; } .ds-key2:hover { background:#fff; border-color:#8E8A82; } .ds-key2:active { transform:translateY(2px); box-shadow:none; } .ds-key2:focus-visible { outline:2px solid #1F1F1E; outline-offset:2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field on white with an inset hairline.",
+      "html": "<label class=\"ds-label\">Email address<input class=\"ds-input\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-label { display:block; font:600 14px 'Hanken Grotesk', Arial, sans-serif; color:#1F1F1E; } .ds-input { display:block; width:280px; margin-top:6px; min-height:46px; padding:10px 14px; border:1px solid #BEBAB1; border-radius:6px; background:#fff; font:400 16px 'Hanken Grotesk', Arial, sans-serif; box-shadow:inset 0 1px 2px rgba(31,31,30,.06); } .ds-input:hover { border-color:#8E8A82; } .ds-input:focus { outline:none; border-color:#1F1F1E; box-shadow:0 0 0 3px rgba(31,31,30,.12); }"
+    },
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "refersTo": "header-band",
+      "description": "Charcoal appliance body with wordmark, nav and cart key.",
+      "html": "<nav class=\"ds-band\"><span class=\"ds-mark\"></span><b>NovaStore</b><a class=\"on\">Products</a><a>Contact</a><span class=\"ds-cart\">Cart <i>2</i></span></nav>",
+      "css": ".ds-band { display:flex; align-items:center; gap:16px; height:64px; padding:0 24px; background:#1F1F1E; color:#ECEAE5; font:500 14px 'Hanken Grotesk', Arial, sans-serif; } .ds-band b { font:800 20px 'Schibsted Grotesk', Arial, sans-serif; letter-spacing:-.03em; } .ds-mark { width:22px; height:22px; border:2px solid #ECEAE5; border-radius:50%; position:relative; } .ds-mark::after { content:''; position:absolute; inset:5px; border-radius:50%; background:#C8481A; } .ds-band a { color:#A9A59D; } .ds-band a.on { color:#ECEAE5; } .ds-band a.on::before { content:''; display:inline-block; width:6px; height:6px; margin-right:8px; border-radius:50%; background:#C8481A; } .ds-cart { margin-left:auto; background:#F5F5F3; color:#1F1F1E; padding:8px 12px; border-radius:6px; font-weight:600; } .ds-cart i { font-style:normal; background:#1F1F1E; color:#ECEAE5; border-radius:99px; padding:2px 8px; margin-left:6px; }"
+    },
+    {
+      "name": "Tuning Scale",
+      "kind": "custom",
+      "refersTo": "price-filter",
+      "description": "Signature: the price range as a radio tuning dial.",
+      "html": "<div class=\"ds-tune\"><div class=\"ds-ticks\"></div><div class=\"ds-needle\"></div><div class=\"ds-nums\"><span>20</span><span>500</span><span>1000</span></div></div>",
+      "css": ".ds-tune { position:relative; width:240px; padding:14px; background:#1F1F1E; border-radius:6px; box-shadow:inset 0 2px 6px rgba(0,0,0,.5); } .ds-ticks { height:16px; background-image:repeating-linear-gradient(to right,#8F8B83 0 1px,transparent 1px 4.9%),repeating-linear-gradient(to right,#ECEAE5 0 1.5px,transparent 1.5px 24.99%); background-size:100% 8px,100% 16px; background-repeat:no-repeat; background-position:0 8px,0 0; } .ds-needle { position:absolute; left:62%; top:10px; width:4px; height:26px; border-radius:2px; background:#C8481A; box-shadow:0 1px 2px rgba(0,0,0,.6); } .ds-nums { display:flex; justify-content:space-between; margin-top:6px; font:600 10px 'Hanken Grotesk', Arial, sans-serif; color:#A9A59D; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Power-LED stock indicator.",
+      "html": "<span class=\"ds-stock\">In Stock</span>",
+      "css": ".ds-stock { display:inline-flex; align-items:center; gap:6px; font:600 12px 'Hanken Grotesk', Arial, sans-serif; color:#3D3C39; } .ds-stock::before { content:''; width:7px; height:7px; border-radius:50%; background:#3E8E5A; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Appliance Catalogue",
+    "overview": "Every product is presented like an appliance in a 1960s–70s industrial-design catalogue: drawn on a grey plate, given a model number, and measured in a spec table. Grey plastic, aluminium panels and a charcoal body frame the store; colour is rationed like controls on a front panel.",
+    "keyCharacteristics": ["One signal orange per screen", "Authored SVG product drawings", "Charcoal header and footer bands", "Ruled grids and spec tables, not cards", "Price filter as a tuning scale"],
+    "rules": [
+      { "name": "The One Key Rule", "body": "Each screen has exactly one orange action family.", "section": "colors" },
+      { "name": "The Indicator Rule", "body": "Green is a dot meaning 'on', never a field.", "section": "colors" },
+      { "name": "The Fixed Ramp Rule", "body": "Hierarchy moves only in steps of the type ramp.", "section": "typography" },
+      { "name": "The No Glow Rule", "body": "Shadows carry offset and blur; no coloured halos.", "section": "elevation" }
+    ],
+    "dos": ["Use sprite icons from app.js", "Keep every data-testid, id and JS state class intact", "Use tabular figures for compared numbers"],
+    "donts": ["A second orange action on a screen", "Emoji or Unicode glyphs as icons", "Kickers above headings", "Floating boxed product cards", "Coloured glows or gradient text"]
+  }
+}
