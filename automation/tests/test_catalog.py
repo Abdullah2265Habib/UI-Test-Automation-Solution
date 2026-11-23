@@ -1,7 +1,6 @@
 """Step definitions for features/catalog.feature."""
 from __future__ import annotations
 
-from playwright.sync_api import expect
 from pytest_bdd import given, parsers, scenarios, then, when
 
 from pages.products_page import ProductsPage
@@ -53,7 +52,7 @@ def sort_by(products_page: ProductsPage, option: str):
 
 @then(parsers.parse("the products are ordered by {order}"))
 def ordered_by(products_page: ProductsPage, order: str):
-    expect(products_page.cards).to_have_count(10)
+    products_page.expect_count(10)
     if order.endswith("price"):
         values = products_page.prices()
         assert values == sorted(values, reverse=order.startswith("descending")), values
@@ -65,7 +64,6 @@ def ordered_by(products_page: ProductsPage, order: str):
 @when(parsers.parse("I set the maximum price to {value:d}"))
 def max_price(products_page: ProductsPage, value: int):
     products_page.set_max_price(value)
-    expect(products_page.tid("price-range-display")).to_have_text(f"${value}")
 
 
 @when("I keep only in-stock items")
@@ -111,4 +109,3 @@ def quick_view(products_page: ProductsPage, product_id: int):
 @when("I add the product from quick view")
 def add_from_modal(products_page: ProductsPage):
     products_page.add_from_quick_view()
-    expect(products_page.tid("modal-quick-view")).to_be_hidden()

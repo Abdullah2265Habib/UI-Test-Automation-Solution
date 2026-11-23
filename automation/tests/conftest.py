@@ -1,10 +1,8 @@
 """Page-object fixtures and the steps shared by several features."""
 from __future__ import annotations
 
-import json
-
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Page
 from pytest_bdd import given, parsers, then
 
 from config import settings
@@ -85,23 +83,25 @@ def toast_says(home_page: HomePage, kind: str, text: str):
     home_page.expect_toast(kind, text)
 
 
-@then("the cart totals are calculated correctly")
-def totals_correct(page: Page, cart_page: CartPage):
-    """Recompute the expected totals from the app's stored cart and compare with the page."""
-    state = page.evaluate(
-        "() => ({ items: localStorage.getItem('novastore_cart_items'),"
-        " coupon: localStorage.getItem('novastore_applied_coupon') })")
-    items = json.loads(state["items"] or "[]")
+def expected_totals(items: list[dict], coupon: str) -> dict[str, float]:
+    """NovaStore's pricing rules, written independently of the app's code."""
     subtotal = sum(i["price"] * i["quantity"] for i in items)
     shipping = 0.0 if subtotal == 0 or subtotal >= 50 else 10.0
     tax = subtotal * 0.10
     discount = 0.0
-    rule = COUPON_RULES.get((state["coupon"] or "").upper())
+    rule = COUPON_RULES.get(coupon.upper())
     if rule:
         discount = subtotal * rule[1] if rule[0] == "percent" else min(subtotal, rule[1])
-    expected = {"subtotal": subtotal, "shipping": shipping, "tax": tax, "discount": discount,
-                "total": max(0.0, subtotal + shipping + tax - discount)}
-    expect(page.get_by_test_id("cart-total")).to_have_text(f"${expected['total']:.2f}")
+    return {"subtotal": subtotal, "shipping": shipping, "tax": tax, "discount": discount,
+            "total": max(0.0, subtotal + shipping + tax - discount)}
+
+
+@then("the cart totals are calculated correctly")
+def totals_correct(cart_page: CartPage):
+    """Recompute the expected totals from the app's stored cart and compare with the page."""
+    state = cart_page.stored_state()
+    expected = expected_totals(state["items"], state["coupon"])
+    cart_page.expect_total(expected["total"])
     shown = cart_page.totals()
     for key, value in expected.items():
         assert round(shown[key], 2) == round(value, 2), f"{key}: page shows {shown[key]}, expected {value:.2f}"

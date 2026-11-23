@@ -1,9 +1,6 @@
 """Step definitions for features/authentication.feature."""
 from __future__ import annotations
 
-import re
-
-from playwright.sync_api import Page, expect
 from pytest_bdd import given, parsers, scenarios, then, when
 
 from pages.login_page import LoginPage
@@ -30,19 +27,18 @@ def sign_in_result(login_page: LoginPage, data_manager, account: str, source: st
 
 
 @then("I am taken to the product catalogue")
-def on_catalogue(page: Page):
-    expect(page).to_have_url(re.compile(r".*/products\.html$"))
+def on_catalogue(login_page: LoginPage):
+    login_page.expect_redirect_to_catalogue()
 
 
 @then(parsers.parse('the header shows "{name}" as signed in'))
 def header_name(login_page: LoginPage, name: str):
-    expect(login_page.logged_in_name).to_have_text(name)
-    expect(login_page.tid("btn-logout")).to_be_visible()
+    login_page.header.expect_signed_in_as(name)
 
 
 @when("I submit the sign-in form without credentials")
 def submit_empty(login_page: LoginPage):
-    login_page.tid("btn-login-submit").click()
+    login_page.submit_empty()
 
 
 @then(parsers.parse('the "{field}" field error reads "{text}"'))
@@ -52,7 +48,7 @@ def field_error(login_page: LoginPage, field: str, text: str):
 
 @when(parsers.parse('I type "{text}" into the password field'))
 def type_password(login_page: LoginPage, text: str):
-    login_page.tid("input-password").fill(text)
+    login_page.type_password(text)
 
 
 @when("I press the show-password button")

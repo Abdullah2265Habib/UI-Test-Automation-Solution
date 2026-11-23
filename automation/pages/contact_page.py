@@ -9,8 +9,10 @@ from .base_page import BasePage
 
 class ContactPage(BasePage):
     path = "/contact.html"
+    loaded_marker = "page-title-contact"
 
-    def submit(self, data: dict[str, str]) -> None:
+    # ---- actions -------------------------------------------------------------
+    def submit(self, data: dict[str, str]) -> "ContactPage":
         self.tid("input-contact-name").fill(data.get("name", ""))
         self.tid("input-contact-email").fill(data.get("email", ""))
         if data.get("subject"):
@@ -19,14 +21,22 @@ class ContactPage(BasePage):
         if data.get("consent") == "yes":
             self.tid("checkbox-contact-terms").check()
         self.tid("btn-contact-submit").click()
+        return self
 
-    def type_message(self, text: str) -> None:
+    def type_message(self, text: str) -> "ContactPage":
         self.tid("textarea-contact-message").fill(text)
+        return self
 
+    def toggle_faq(self, number: int) -> "ContactPage":
+        self.tid(f"faq-toggle-{number}").click()
+        return self
+
+    # ---- checks --------------------------------------------------------------
     def expect_counter(self, text: str) -> None:
         expect(self.tid("contact-char-counter")).to_have_text(text)
 
     def expect_success(self) -> str:
+        """Check the success alert; returns the ticket number."""
         expect(self.tid("alert-contact-success")).to_be_visible()
         ticket = self.tid("ticket-number").inner_text()
         assert re.fullmatch(r"#TK-\d{4}", ticket), f"Unexpected ticket {ticket!r}"
@@ -35,8 +45,8 @@ class ContactPage(BasePage):
     def expect_error(self) -> None:
         expect(self.tid("alert-contact-error")).to_be_visible()
 
-    def toggle_faq(self, number: int) -> None:
-        self.tid(f"faq-toggle-{number}").click()
+    def expect_message_error(self, text: str) -> None:
+        expect(self.tid("error-contact-message")).to_have_text(text)
 
     def expect_faq_open(self, number: int, is_open: bool) -> None:
         content = self.tid(f"faq-content-{number}")

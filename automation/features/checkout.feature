@@ -19,10 +19,11 @@ Feature: Checkout and order placement
     And my cart has been emptied
 
     Examples:
-      | customer  | source   |
-      | card_us   | excel    |
-      | paypal_uk | database |
-      | cod_pk    | redis    |
+      | customer       | source   |
+      | card_lahore    | excel    |
+      | paypal_karachi | database |
+      | cod_quetta     | redis    |
+      | card_peshawar  | excel    |
 
   Scenario: Submitting an empty form shows every required-field error
     When I place the order
