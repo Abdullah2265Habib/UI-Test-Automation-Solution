@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaStore - Contact & Feedback</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo" data-testid="nav-brand">
+        <span class="logo-icon">⚡</span> NovaStore
+      </a>
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
+          <li><a href="/products.html" data-testid="nav-link-products">Products</a></li>
+          <li><a href="/contact.html" class="active" data-testid="nav-link-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="user-auth-status" id="userAuthStatus">
+          <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
+        </div>
+        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-text">Cart</span>
+          <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="catalog-banner">
+    <div class="container">
+      <h1 data-testid="page-title-contact">Customer Support & Inquiries</h1>
+      <p>Have an issue, feedback, or test inquiry? Submit your request using the form below.</p>
+    </div>
+  </div>
+
+  <main class="container page-content contact-layout">
+    
+    <!-- Contact Form Section -->
+    <div class="contact-form-card" data-testid="contact-card">
+      <h2>Send Us a Message</h2>
+      <p>Fill out the required information and our team will get back to you within 24 hours.</p>
+
+      <!-- Feedback Alerts -->
+      <div id="contactSuccessAlert" class="alert alert-success d-none" data-testid="alert-contact-success">
+        <strong>Thank you!</strong> Your support ticket <span id="ticketNumber" data-testid="ticket-number">#TK-1001</span> has been logged successfully.
+      </div>
+      <div id="contactErrorAlert" class="alert alert-danger d-none" data-testid="alert-contact-error">
+        Please correct the errors indicated below.
+      </div>
+
+      <form id="contactForm" data-testid="form-contact" novalidate>
+        
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="contactFullName">Full Name *</label>
+            <input 
+              type="text" 
+              id="contactFullName" 
+              name="fullName" 
+              placeholder="e.g. Alex Morgan" 
+              data-testid="input-contact-name"
+              required
+            >
+            <span class="field-error" id="errorContactName" data-testid="error-contact-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input 
+              type="email" 
+              id="contactEmail" 
+              name="email" 
+              placeholder="alex@example.com" 
+              data-testid="input-contact-email"
+              required
+            >
+            <span class="field-error" id="errorContactEmail" data-testid="error-contact-email"></span>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="contactSubject">Inquiry Category *</label>
+            <select id="contactSubject" name="subject" class="form-select" data-testid="select-contact-subject" required>
+              <option value="">-- Choose Category --</option>
+              <option value="order">Order Tracking & Shipping</option>
+              <option value="returns">Returns & Refunds</option>
+              <option value="product">Product Information</option>
+              <option value="bug">Bug Report / Test Automation</option>
+              <option value="other">General Feedback</option>
+            </select>
+            <span class="field-error" id="errorContactSubject" data-testid="error-contact-subject"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contactUrgency">Priority Level</label>
+            <select id="contactUrgency" name="urgency" class="form-select" data-testid="select-contact-urgency">
+              <option value="low">Low (Standard)</option>
+              <option value="medium">Medium</option>
+              <option value="high">High (Urgent)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Message / Details * (Min 20 characters)</label>
+          <textarea 
+            id="contactMessage" 
+            name="message" 
+            rows="5" 
+            placeholder="Please detail your request or test scenario observations..." 
+            data-testid="textarea-contact-message"
+            required
+          ></textarea>
+          <div class="char-count-row">
+            <span class="field-error" id="errorContactMessage" data-testid="error-contact-message"></span>
+            <span class="char-counter" id="contactCharCounter" data-testid="contact-char-counter">0 / 500</span>
+          </div>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="contactConsent" name="consent" data-testid="checkbox-contact-terms" required>
+          <label for="contactConsent">I confirm the above details are accurate and agree to receive updates.</label>
+        </div>
+        <span class="field-error" id="errorContactConsent" data-testid="error-contact-consent"></span>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="btnContactSubmit" data-testid="btn-contact-submit">
+          Submit Support Ticket
+        </button>
+      </form>
+    </div>
+
+    <!-- Contact Info / FAQ Column -->
+    <div class="contact-info-card">
+      <div class="info-block">
+        <h3>📍 Testing Headquarters</h3>
+        <p>NovaStore QA Test Lab<br>Automated UI Testing Suite<br>Localhost Virtual Environment</p>
+      </div>
+
+      <div class="info-block">
+        <h3>📞 Direct Channels</h3>
+        <p><strong>Support Email:</strong> qa-support@novastore.local</p>
+        <p><strong>Hotline:</strong> +1 (800) 555-NOVA</p>
+        <p><strong>Hours:</strong> Mon - Fri: 9:00 AM - 6:00 PM EST</p>
+      </div>
+
+      <!-- Interactive FAQ Accordion for testing collapsible components -->
+      <div class="faq-accordion" data-testid="faq-accordion">
+        <h3>Frequently Asked Questions</h3>
+
+        <div class="faq-item" data-testid="faq-item-1">
+          <button type="button" class="faq-toggle" data-testid="faq-toggle-1">
+            <span>How do I track my automated order?</span>
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-content d-none" data-testid="faq-content-1">
+            <p>Every checkout generates a unique Reference ID (e.g., ORD-73821) displayed on the order confirmation screen.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-testid="faq-item-2">
+          <button type="button" class="faq-toggle" data-testid="faq-toggle-2">
+            <span>What promo codes are active for testing?</span>
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-content d-none" data-testid="faq-content-2">
+            <p>You can use <code>SAVE10</code> for 10% off or <code>TESTQA</code> for $25 off in the shopping cart.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" data-testid="faq-item-3">
+          <button type="button" class="faq-toggle" data-testid="faq-toggle-3">
+            <span>Are test accounts persistent?</span>
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="faq-content d-none" data-testid="faq-content-3">
+            <p>Accounts and cart state are maintained in browser LocalStorage. Clearing site data will reset them to default demo state.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NovaStore Automation Test Target. Built for academic and QA testing purposes.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // FAQ Accordion interactivity
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.toggle-icon');
+          const isClosed = content.classList.contains('d-none');
+          
+          // Close all
+          document.querySelectorAll('.faq-content').forEach(c => c.classList.add('d-none'));
+          document.querySelectorAll('.toggle-icon').forEach(i => i.textContent = '+');
+
+          if (isClosed) {
+            content.classList.remove('d-none');
+            icon.textContent = '−';
+          }
+        });
+      });
+
+      // Contact Form Logic
+      const form = document.getElementById('contactForm');
+      const charCounter = document.getElementById('contactCharCounter');
+      const messageInput = document.getElementById('contactMessage');
+      const successAlert = document.getElementById('contactSuccessAlert');
+      const errorAlert = document.getElementById('contactErrorAlert');
+
+      if (messageInput && charCounter) {
+        messageInput.addEventListener('input', () => {
+          charCounter.textContent = `${messageInput.value.length} / 500`;
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let valid = true;
+
+          // Clear previous errors
+          document.querySelectorAll('.field-error').forEach(el => el.textContent = '');
+          successAlert.classList.add('d-none');
+          errorAlert.classList.add('d-none');
+
+          const name = document.getElementById('contactFullName').value.trim();
+          const email = document.getElementById('contactEmail').value.trim();
+          const subject = document.getElementById('contactSubject').value;
+          const message = document.getElementById('contactMessage').value.trim();
+          const consent = document.getElementById('contactConsent').checked;
+
+          if (!name) {
+            document.getElementById('errorContactName').textContent = 'Full Name is required.';
+            valid = false;
+          }
+
+          if (!email || !email.includes('@')) {
+            document.getElementById('errorContactEmail').textContent = 'Valid email is required.';
+            valid = false;
+          }
+
+          if (!subject) {
+            document.getElementById('errorContactSubject').textContent = 'Please choose an inquiry category.';
+            valid = false;
+          }
+
+          if (message.length < 20) {
+            document.getElementById('errorContactMessage').textContent = 'Message must be at least 20 characters.';
+            valid = false;
+          }
+
+          if (!consent) {
+            document.getElementById('errorContactConsent').textContent = 'You must agree to the confirmation terms.';
+            valid = false;
+          }
+
+          if (valid) {
+            const ticketId = 'TK-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('ticketNumber').textContent = '#' + ticketId;
+            successAlert.classList.remove('d-none');
+            form.reset();
+            charCounter.textContent = '0 / 500';
+            if (window.NovaApp) {
+              window.NovaApp.showToast('Support ticket logged successfully!', 'success');
+            }
+          } else {
+            errorAlert.classList.remove('d-none');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

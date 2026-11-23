@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaStore - Secure Checkout</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Simplified Checkout Header -->
+  <header class="checkout-header">
+    <div class="container checkout-nav">
+      <a href="/index.html" class="brand-logo" data-testid="nav-brand">
+        <span class="logo-icon">⚡</span> NovaStore
+      </a>
+      <div class="checkout-steps" data-testid="checkout-stepper">
+        <span class="step active" data-testid="step-shipping">1. Shipping</span>
+        <span class="step active" data-testid="step-payment">2. Payment</span>
+        <span class="step" id="stepIndicatorConfirm" data-testid="step-confirmation">3. Review</span>
+      </div>
+      <a href="/cart.html" class="link-back-cart" data-testid="link-back-to-cart">&larr; Return to Cart</a>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    
+    <!-- Order Placed Success Confirmation Screen -->
+    <div id="orderSuccessScreen" class="order-confirmation-box d-none" data-testid="order-success-screen">
+      <div class="success-icon">🎉</div>
+      <h2 data-testid="order-success-message">Order Placed Successfully!</h2>
+      <p>Thank you for testing with NovaStore. A confirmation email with receipt details has been dispatched.</p>
+      
+      <div class="order-receipt-card" data-testid="order-receipt-card">
+        <div class="receipt-row">
+          <span>Order Reference ID:</span>
+          <strong id="confirmedOrderId" data-testid="confirmed-order-id">ORD-99999</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Customer Name:</span>
+          <strong id="confirmedCustomerName" data-testid="confirmed-customer-name">-</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Delivery Address:</span>
+          <strong id="confirmedAddress" data-testid="confirmed-address">-</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Method:</span>
+          <strong id="confirmedPaymentMethod" data-testid="confirmed-payment-method">Credit Card</strong>
+        </div>
+        <div class="receipt-row total">
+          <span>Total Paid:</span>
+          <strong id="confirmedOrderTotal" data-testid="confirmed-order-total">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="confirmation-actions">
+        <a href="/products.html" class="btn btn-primary btn-lg" data-testid="btn-continue-shopping">Continue Shopping</a>
+        <a href="/index.html" class="btn btn-outline btn-lg" data-testid="btn-back-home">Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Active Checkout Form Layout -->
+    <div id="checkoutFormSection" class="checkout-layout" data-testid="checkout-form-section">
+      
+      <!-- Checkout Input Columns -->
+      <div class="checkout-main">
+        <form id="checkoutForm" data-testid="form-checkout" novalidate>
+          
+          <!-- Shipping Address Panel -->
+          <div class="checkout-card" data-testid="checkout-shipping-card">
+            <h3>1. Shipping Information</h3>
+            
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="shippingFirstName">First Name *</label>
+                <input 
+                  type="text" 
+                  id="shippingFirstName" 
+                  name="firstName" 
+                  placeholder="Jane" 
+                  data-testid="input-first-name"
+                  required
+                >
+                <span class="field-error" id="errorFirstName" data-testid="error-first-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="shippingLastName">Last Name *</label>
+                <input 
+                  type="text" 
+                  id="shippingLastName" 
+                  name="lastName" 
+                  placeholder="Doe" 
+                  data-testid="input-last-name"
+                  required
+                >
+                <span class="field-error" id="errorLastName" data-testid="error-last-name"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="shippingEmail">Email Address *</label>
+                <input 
+                  type="email" 
+                  id="shippingEmail" 
+                  name="email" 
+                  placeholder="jane.doe@example.com" 
+                  data-testid="input-shipping-email"
+                  required
+                >
+                <span class="field-error" id="errorEmail" data-testid="error-shipping-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="shippingPhone">Phone Number *</label>
+                <input 
+                  type="tel" 
+                  id="shippingPhone" 
+                  name="phone" 
+                  placeholder="+1 (555) 019-2834" 
+                  data-testid="input-shipping-phone"
+                  required
+                >
+                <span class="field-error" id="errorPhone" data-testid="error-shipping-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="shippingAddress">Street Address *</label>
+              <input 
+                type="text" 
+                id="shippingAddress" 
+                name="address" 
+                placeholder="123 Main Street, Apt 4B" 
+                data-testid="input-shipping-address"
+                required
+              >
+              <span class="field-error" id="errorAddress" data-testid="error-shipping-address"></span>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="shippingCity">City *</label>
+                <input 
+                  type="text" 
+                  id="shippingCity" 
+                  name="city" 
+                  placeholder="San Francisco" 
+                  data-testid="input-shipping-city"
+                  required
+                >
+                <span class="field-error" id="errorCity" data-testid="error-shipping-city"></span>
+              </div>
+              <div class="form-group">
+                <label for="shippingState">State / Province *</label>
+                <input 
+                  type="text" 
+                  id="shippingState" 
+                  name="state" 
+                  placeholder="CA" 
+                  data-testid="input-shipping-state"
+                  required
+                >
+                <span class="field-error" id="errorState" data-testid="error-shipping-state"></span>
+              </div>
+              <div class="form-group">
+                <label for="shippingZip">Postal / ZIP Code *</label>
+                <input 
+                  type="text" 
+                  id="shippingZip" 
+                  name="zip" 
+                  placeholder="94103" 
+                  data-testid="input-shipping-zip"
+                  required
+                >
+                <span class="field-error" id="errorZip" data-testid="error-shipping-zip"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="shippingCountry">Country *</label>
+              <select id="shippingCountry" name="country" class="form-select" data-testid="select-shipping-country" required>
+                <option value="US">United States</option>
+                <option value="CA">Canada</option>
+                <option value="UK">United Kingdom</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="PK">Pakistan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Payment Options Panel -->
+          <div class="checkout-card" data-testid="checkout-payment-card">
+            <h3>2. Payment Method</h3>
+
+            <div class="payment-methods-grid">
+              <label class="payment-method-option">
+                <input type="radio" name="paymentMethod" value="card" checked data-testid="radio-payment-card">
+                <span class="method-box">
+                  <span class="method-icon">💳</span>
+                  <span class="method-name">Credit Card</span>
+                </span>
+              </label>
+
+              <label class="payment-method-option">
+                <input type="radio" name="paymentMethod" value="paypal" data-testid="radio-payment-paypal">
+                <span class="method-box">
+                  <span class="method-icon">🅿️</span>
+                  <span class="method-name">PayPal</span>
+                </span>
+              </label>
+
+              <label class="payment-method-option">
+                <input type="radio" name="paymentMethod" value="cod" data-testid="radio-payment-cod">
+                <span class="method-box">
+                  <span class="method-icon">💵</span>
+                  <span class="method-name">Cash on Delivery</span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Card Inputs (Conditional on Card) -->
+            <div id="creditCardFields" class="credit-card-inputs">
+              <div class="form-group">
+                <label for="cardName">Cardholder Name *</label>
+                <input 
+                  type="text" 
+                  id="cardName" 
+                  name="cardName" 
+                  placeholder="Jane Doe" 
+                  data-testid="input-card-name"
+                  required
+                >
+                <span class="field-error" id="errorCardName" data-testid="error-card-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="cardNumber">Card Number *</label>
+                <input 
+                  type="text" 
+                  id="cardNumber" 
+                  name="cardNumber" 
+                  placeholder="4532 0000 0000 0000" 
+                  maxlength="19"
+                  data-testid="input-card-number"
+                  required
+                >
+                <span class="field-error" id="errorCardNumber" data-testid="error-card-number"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cardExpiry">Expiration (MM/YY) *</label>
+                  <input 
+                    type="text" 
+                    id="cardExpiry" 
+                    name="cardExpiry" 
+                    placeholder="12/28" 
+                    maxlength="5"
+                    data-testid="input-card-expiry"
+                    required
+                  >
+                  <span class="field-error" id="errorCardExpiry" data-testid="error-card-expiry"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">Security Code (CVV) *</label>
+                  <input 
+                    type="password" 
+                    id="cardCvv" 
+                    name="cardCvv" 
+                    placeholder="123" 
+                    maxlength="4"
+                    data-testid="input-card-cvv"
+                    required
+                  >
+                  <span class="field-error" id="errorCardCvv" data-testid="error-card-cvv"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="paymentInfoNote" class="payment-note d-none" data-testid="payment-info-note">
+              <!-- Note for PayPal or COD -->
+            </div>
+
+          </div>
+
+          <!-- Checkout Global Error Alert -->
+          <div id="checkoutErrorAlert" class="alert alert-danger d-none" data-testid="checkout-error-alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnPlaceOrder" data-testid="btn-place-order">
+            Complete & Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Checkout Order Items Sidebar -->
+      <aside class="checkout-sidebar">
+        <div class="summary-card" data-testid="checkout-summary-card">
+          <h3>Your Order Summary</h3>
+          <div id="checkoutItemsList" class="checkout-items-preview" data-testid="checkout-items-preview">
+            <!-- Rendered by checkout.js -->
+          </div>
+
+          <hr class="summary-divider">
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <strong id="coSubtotal" data-testid="checkout-subtotal">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Shipping:</span>
+              <strong id="coShipping" data-testid="checkout-shipping">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Tax (10%):</span>
+              <strong id="coTax" data-testid="checkout-tax">$0.00</strong>
+            </div>
+            <div id="coDiscountRow" class="summary-row discount-row d-none" data-testid="checkout-discount-row">
+              <span>Discount:</span>
+              <strong id="coDiscount" data-testid="checkout-discount">-$0.00</strong>
+            </div>
+            <hr class="summary-divider">
+            <div class="summary-row total-row">
+              <span>Order Total:</span>
+              <strong id="coTotal" data-testid="checkout-total">$0.00</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NovaStore Automation Test Target. Built for academic and QA testing purposes.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/checkout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.NovaCheckout) {
+        window.NovaCheckout.initCheckoutPage();
+      }
+    });
+  </script>
+</body>
+</html>

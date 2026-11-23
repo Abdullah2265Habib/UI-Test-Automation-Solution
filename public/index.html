@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaStore - Modern E-Commerce Platform</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo" data-testid="nav-brand">
+        <span class="logo-icon">⚡</span> NovaStore
+      </a>
+
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="/index.html" class="active" data-testid="nav-link-home">Home</a></li>
+          <li><a href="/products.html" data-testid="nav-link-products">Products</a></li>
+          <li><a href="/contact.html" data-testid="nav-link-contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="user-auth-status" id="userAuthStatus">
+          <!-- Populated dynamically by auth.js -->
+          <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
+        </div>
+        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart" aria-label="Shopping Cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-text">Cart</span>
+          <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-tag" data-testid="hero-badge">New Season Collection 2026</span>
+        <h1 class="hero-title" data-testid="hero-heading">Elevate Your Everyday Essentials</h1>
+        <p class="hero-subtitle" data-testid="hero-subtext">
+          Discover high-performance tech, curated lifestyle apparel, and modern home accessories crafted for quality and durability.
+        </p>
+        <div class="hero-cta-group">
+          <a href="/products.html" class="btn btn-primary btn-lg" data-testid="hero-btn-shop">Explore Catalog</a>
+          <a href="/login.html" class="btn btn-ghost btn-lg" data-testid="hero-btn-join">Join Membership</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-featured" data-testid="hero-featured-card">
+          <div class="featured-badge">Hot Deal</div>
+          <div class="featured-icon">🎧</div>
+          <h3>AeroSound Pro ANC</h3>
+          <p class="price">$199.99 <span class="old-price">$249.99</span></p>
+          <a href="/products.html?search=AeroSound" class="btn btn-sm btn-primary" data-testid="hero-quick-deal-btn">View Product</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Propositions / Highlights -->
+  <section class="features-section">
+    <div class="container features-grid">
+      <div class="feature-item" data-testid="feature-shipping">
+        <div class="feature-icon">🚀</div>
+        <h4>Express Delivery</h4>
+        <p>Free tracked courier shipping on all orders over $50.</p>
+      </div>
+      <div class="feature-item" data-testid="feature-guarantee">
+        <div class="feature-icon">🛡️</div>
+        <h4>Satisfaction Guarantee</h4>
+        <p>30-day hassle-free money back return guarantee.</p>
+      </div>
+      <div class="feature-item" data-testid="feature-security">
+        <div class="feature-icon">🔒</div>
+        <h4>Secure Payments</h4>
+        <p>Encrypted 256-bit checkout with all standard providers.</p>
+      </div>
+      <div class="feature-item" data-testid="feature-support">
+        <div class="feature-icon">💬</div>
+        <h4>24/7 Dedicated Support</h4>
+        <p>Direct assistance available from our testing support team.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="section-featured">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-testid="heading-featured">Featured Products</h2>
+          <p class="section-subtitle">Top rated picks verified by thousands of customers</p>
+        </div>
+        <a href="/products.html" class="link-arrow" data-testid="link-view-all-products">View All Products &rarr;</a>
+      </div>
+
+      <div class="products-grid" id="featuredProductsContainer" data-testid="featured-products-grid">
+        <!-- Rendered dynamically by products.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / Subscription Section -->
+  <section class="newsletter-section">
+    <div class="container newsletter-box">
+      <div class="newsletter-text">
+        <h3 data-testid="newsletter-title">Subscribe & Save 15%</h3>
+        <p>Get exclusive early access to product releases, promotions, and member perks.</p>
+      </div>
+      <form id="newsletterForm" class="newsletter-form" data-testid="form-newsletter" novalidate>
+        <div class="form-group-inline">
+          <input 
+            type="email" 
+            id="newsletterEmail" 
+            name="email" 
+            placeholder="Enter your email address..." 
+            required 
+            data-testid="input-newsletter-email"
+          >
+          <button type="submit" class="btn btn-primary" data-testid="btn-newsletter-submit">Subscribe</button>
+        </div>
+        <div id="newsletterMessage" class="feedback-msg" data-testid="newsletter-feedback"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="logo-icon">⚡</span> <strong>NovaStore UI Test Platform</strong>
+        <p>A reference e-commerce application designed specifically for UI Test Automation and BDD frameworks.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/products.html">All Products</a></li>
+          <li><a href="/cart.html">Shopping Cart</a></li>
+          <li><a href="/contact.html">Customer Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Testing Resources</h4>
+        <ul>
+          <li><a href="/login.html">Login Test Hub</a></li>
+          <li><a href="/checkout.html">Checkout Flow</a></li>
+          <li><span class="badge-status">API: Mock Localhost</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NovaStore Automation Test Target. Built for academic and QA testing purposes.</p>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.NovaProducts) {
+        window.NovaProducts.renderFeaturedProducts('featuredProductsContainer');
+      }
+    });
+  </script>
+</body>
+</html>

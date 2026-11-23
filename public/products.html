@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaStore - Product Catalog & Search</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo" data-testid="nav-brand">
+        <span class="logo-icon">⚡</span> NovaStore
+      </a>
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
+          <li><a href="/products.html" class="active" data-testid="nav-link-products">Products</a></li>
+          <li><a href="/contact.html" data-testid="nav-link-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="user-auth-status" id="userAuthStatus">
+          <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
+        </div>
+        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-text">Cart</span>
+          <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <div class="catalog-banner">
+    <div class="container">
+      <h1 data-testid="page-title-products">Product Catalog</h1>
+      <p>Browse our extensive selection with instant search, category filtering, and smart sorting.</p>
+    </div>
+  </div>
+
+  <!-- Main Catalog Area -->
+  <main class="container page-content catalog-layout">
+    
+    <!-- Filter Sidebar -->
+    <aside class="catalog-sidebar" data-testid="catalog-filters-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-header">
+          <h3>Filters</h3>
+          <button type="button" id="btnResetFilters" class="btn-text" data-testid="btn-reset-filters">Reset All</button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="filter-group">
+          <label for="catalogSearchInput">Search Keywords</label>
+          <div class="search-input-wrap">
+            <input 
+              type="text" 
+              id="catalogSearchInput" 
+              placeholder="Search products..." 
+              data-testid="input-search"
+            >
+            <button type="button" id="btnCatalogSearch" class="btn-search-icon" data-testid="btn-search" aria-label="Search">🔍</button>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-group">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter" data-testid="select-category" class="form-select">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Apparel">Apparel</option>
+            <option value="Home & Living">Home & Living</option>
+            <option value="Fitness">Fitness</option>
+          </select>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <label for="priceMaxRange">Max Price: <span id="priceRangeDisplay" data-testid="price-range-display">$1000</span></label>
+          <input 
+            type="range" 
+            id="priceMaxRange" 
+            min="20" 
+            max="1000" 
+            step="10" 
+            value="1000" 
+            data-testid="range-price"
+          >
+        </div>
+
+        <!-- In Stock Only -->
+        <div class="filter-group">
+          <div class="form-check">
+            <input type="checkbox" id="filterInStock" data-testid="checkbox-in-stock">
+            <label for="filterInStock">In-Stock Items Only</label>
+          </div>
+        </div>
+
+        <!-- Free Shipping -->
+        <div class="filter-group">
+          <div class="form-check">
+            <input type="checkbox" id="filterFreeShipping" data-testid="checkbox-free-shipping">
+            <label for="filterFreeShipping">Eligible for Free Shipping</label>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Catalog Main Results -->
+    <section class="catalog-results">
+      <!-- Toolbar: Sort and Count -->
+      <div class="catalog-toolbar">
+        <div class="results-count" data-testid="products-count-wrapper">
+          Showing <span id="productsCount" data-testid="products-count">0</span> products
+        </div>
+
+        <div class="sort-wrapper">
+          <label for="sortSelector">Sort by:</label>
+          <select id="sortSelector" data-testid="select-sort" class="form-select-sm">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Alphabetical: A to Z</option>
+            <option value="name-desc">Alphabetical: Z to A</option>
+            <option value="rating-desc">Customer Rating</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Applied Filters Tags -->
+      <div id="activeFiltersTags" class="active-filter-tags" data-testid="active-filter-tags"></div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="catalogProductsGrid" data-testid="catalog-products-grid">
+        <!-- Rendered dynamically by products.js -->
+      </div>
+
+      <!-- No Products Found State -->
+      <div id="noProductsFound" class="empty-state d-none" data-testid="no-products-found">
+        <div class="empty-icon">🔎</div>
+        <h3>No matching products found</h3>
+        <p>Try modifying your search keywords or clearing applied filters.</p>
+        <button type="button" class="btn btn-outline" id="btnClearSearch" data-testid="btn-clear-search">Clear Search & Filters</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Quick View Product Modal -->
+  <div id="quickViewModal" class="modal-backdrop d-none" data-testid="modal-quick-view" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <button type="button" class="btn-close-modal" id="btnCloseQuickView" data-testid="btn-close-modal" aria-label="Close modal">&times;</button>
+        <div class="modal-body" id="quickViewContent" data-testid="quick-view-content">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NovaStore Automation Test Target. Built for academic and QA testing purposes.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.NovaProducts) {
+        window.NovaProducts.initCatalogPage();
+      }
+    });
+  </script>
+</body>
+</html>

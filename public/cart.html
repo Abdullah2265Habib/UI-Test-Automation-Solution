@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaStore - Shopping Cart</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo" data-testid="nav-brand">
+        <span class="logo-icon">⚡</span> NovaStore
+      </a>
+      <nav class="main-nav">
+        <ul class="nav-links">
+          <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
+          <li><a href="/products.html" data-testid="nav-link-products">Products</a></li>
+          <li><a href="/contact.html" data-testid="nav-link-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="user-auth-status" id="userAuthStatus">
+          <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
+        </div>
+        <a href="/cart.html" class="cart-pill active" data-testid="nav-btn-cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-text">Cart</span>
+          <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="container page-content">
+    <div class="page-title-row">
+      <h1 data-testid="page-title-cart">Shopping Cart</h1>
+      <button type="button" class="btn-text text-danger" id="btnClearCart" data-testid="btn-clear-cart">Clear Cart</button>
+    </div>
+
+    <!-- Empty Cart Notification -->
+    <div id="emptyCartView" class="empty-state d-none" data-testid="empty-cart-message">
+      <div class="empty-icon">🛒</div>
+      <h2>Your cart is currently empty</h2>
+      <p>Looks like you haven't added any products to your bag yet.</p>
+      <a href="/products.html" class="btn btn-primary btn-lg" data-testid="btn-shop-now">Explore Products</a>
+    </div>
+
+    <!-- Cart Layout (Items + Summary) -->
+    <div id="activeCartView" class="cart-layout" data-testid="cart-layout">
+      
+      <!-- Items Table / List -->
+      <section class="cart-items-section" data-testid="cart-items-section">
+        <div class="cart-table-header">
+          <span class="col-item">Product</span>
+          <span class="col-price">Price</span>
+          <span class="col-qty">Quantity</span>
+          <span class="col-total">Subtotal</span>
+          <span class="col-actions"></span>
+        </div>
+
+        <div id="cartItemsList" class="cart-items-list" data-testid="cart-items-list">
+          <!-- Filled dynamically by cart.js -->
+        </div>
+      </section>
+
+      <!-- Cart Summary / Order Totals -->
+      <aside class="cart-summary-section">
+        <div class="summary-card" data-testid="cart-summary-card">
+          <h3>Order Summary</h3>
+
+          <!-- Coupon Code Block -->
+          <div class="coupon-box">
+            <label for="couponInput">Have a promo coupon?</label>
+            <div class="coupon-input-wrap">
+              <input 
+                type="text" 
+                id="couponInput" 
+                placeholder="e.g. SAVE10 or TESTQA" 
+                data-testid="input-coupon"
+              >
+              <button type="button" id="btnApplyCoupon" class="btn btn-outline" data-testid="btn-apply-coupon">Apply</button>
+            </div>
+            <div id="couponMessage" class="feedback-msg" data-testid="coupon-feedback"></div>
+          </div>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Items Subtotal</span>
+              <strong id="cartSubtotal" data-testid="cart-subtotal">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Standard Shipping</span>
+              <strong id="cartShipping" data-testid="cart-shipping">$0.00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Estimated Tax (10%)</span>
+              <strong id="cartTax" data-testid="cart-tax">$0.00</strong>
+            </div>
+            <div id="discountRow" class="summary-row discount-row d-none" data-testid="cart-discount-row">
+              <span>Discount (<span id="discountName"></span>)</span>
+              <strong id="cartDiscount" data-testid="cart-discount">-$0.00</strong>
+            </div>
+            <hr class="summary-divider">
+            <div class="summary-row total-row">
+              <span>Estimated Total</span>
+              <strong id="cartTotal" data-testid="cart-total">$0.00</strong>
+            </div>
+          </div>
+
+          <a href="/checkout.html" class="btn btn-primary btn-block btn-lg" id="btnProceedCheckout" data-testid="btn-proceed-checkout">
+            Proceed to Checkout
+          </a>
+
+          <div class="security-guarantee">
+            <span>🔒 Safe & Secure Checkout Guarantee</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NovaStore Automation Test Target. Built for academic and QA testing purposes.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.NovaCart) {
+        window.NovaCart.renderCartPage();
+      }
+    });
+  </script>
+</body>
+</html>
