@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - User Authentication</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>NovaStore — Sign In or Create an Account</title>
+  <meta name="theme-color" content="#1F1F1E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Header / Navigation -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="/index.html" class="brand-logo" data-testid="nav-brand">
-        <span class="logo-icon">⚡</span> NovaStore
+        <span class="logo-mark" aria-hidden="true"></span> NovaStore
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Primary">
         <ul class="nav-links">
           <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
           <li><a href="/products.html" data-testid="nav-link-products">Products</a></li>
@@ -27,8 +30,8 @@
         <div class="user-auth-status" id="userAuthStatus">
           <a href="/login.html" class="btn btn-outline active" data-testid="nav-btn-login">Sign In</a>
         </div>
-        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart">
-          <span class="cart-icon">🛒</span>
+        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart" aria-label="Shopping Cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
           <span class="cart-text">Cart</span>
           <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
         </a>
@@ -37,15 +40,26 @@
   </header>
 
   <!-- Main Auth Container -->
-  <main class="container page-content auth-page">
+  <main id="main" class="container page-content auth-page">
+
+    <div class="auth-intro">
+      <h1>Your NovaStore account.</h1>
+      <p>Sign in to see your orders, keep your delivery details, and check out in one step.</p>
+      <ul class="auth-perks">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Track every order from dispatch to door</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Saved addresses, pre-filled at checkout</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Early access to each new catalogue</li>
+      </ul>
+    </div>
+
     <div class="auth-card" data-testid="auth-card">
-      
+
       <!-- Tab Navigation for Login vs Register -->
-      <div class="auth-tabs" role="tablist">
-        <button class="auth-tab-btn active" id="tabLogin" data-testid="tab-login" role="tab" aria-selected="true">
+      <div class="auth-tabs" role="tablist" aria-label="Account">
+        <button class="auth-tab-btn active" id="tabLogin" data-testid="tab-login" role="tab" aria-selected="true" aria-controls="loginPanel">
           Sign In
         </button>
-        <button class="auth-tab-btn" id="tabRegister" data-testid="tab-register" role="tab" aria-selected="false">
+        <button class="auth-tab-btn" id="tabRegister" data-testid="tab-register" role="tab" aria-selected="false" aria-controls="registerPanel">
           Create Account
         </button>
       </div>
@@ -54,20 +68,21 @@
       <div id="authAlert" class="alert d-none" data-testid="auth-alert" role="alert"></div>
 
       <!-- Login Form Panel -->
-      <div id="loginPanel" class="auth-panel" data-testid="panel-login">
+      <div id="loginPanel" class="auth-panel" data-testid="panel-login" role="tabpanel" aria-labelledby="tabLogin">
         <div class="panel-header">
           <h2>Welcome Back</h2>
-          <p>Sign in to access your orders, saved addresses, and profile.</p>
+          <p>Use your username or the email you registered with.</p>
         </div>
 
         <form id="loginForm" data-testid="form-login" novalidate>
           <div class="form-group">
             <label for="loginUsername">Username or Email</label>
-            <input 
-              type="text" 
-              id="loginUsername" 
-              name="username" 
-              placeholder="e.g. testuser or test@example.com" 
+            <input
+              type="text"
+              id="loginUsername"
+              name="username"
+              placeholder="e.g. testuser or test@example.com"
+              autocomplete="username"
               data-testid="input-username"
               required
             >
@@ -80,15 +95,18 @@
               <a href="#" class="forgot-link" id="btnForgotPwd" data-testid="link-forgot-password">Forgot password?</a>
             </div>
             <div class="password-input-wrap">
-              <input 
-                type="password" 
-                id="loginPassword" 
-                name="password" 
-                placeholder="Enter your password" 
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
                 data-testid="input-password"
                 required
               >
-              <button type="button" class="btn-toggle-eye" id="toggleLoginPassword" data-testid="btn-toggle-password" aria-label="Toggle password visibility">👁️</button>
+              <button type="button" class="btn-toggle-eye" id="toggleLoginPassword" data-testid="btn-toggle-password" aria-label="Toggle password visibility" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+              </button>
             </div>
             <span class="field-error" id="loginPasswordError" data-testid="error-password"></span>
           </div>
@@ -105,40 +123,41 @@
 
         <!-- Test credentials helper for automation testers -->
         <div class="demo-credentials-box" data-testid="demo-credentials-box">
-          <h4>🧪 Automation Test Credentials</h4>
+          <h3><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flask"></use></svg> Automation Test Credentials</h3>
           <div class="cred-item">
             <span>Standard User:</span>
-            <code>testuser</code> / <code>Password123!</code>
+            <span class="cred-values"><code>testuser</code> / <code>Password123!</code></span>
             <button type="button" class="btn btn-xs btn-outline" data-fill="testuser" data-testid="btn-autofill-user">Auto Fill</button>
           </div>
           <div class="cred-item">
             <span>Admin User:</span>
-            <code>admin</code> / <code>AdminPass123!</code>
+            <span class="cred-values"><code>admin</code> / <code>AdminPass123!</code></span>
             <button type="button" class="btn btn-xs btn-outline" data-fill="admin" data-testid="btn-autofill-admin">Auto Fill</button>
           </div>
           <div class="cred-item">
             <span>Locked Account:</span>
-            <code>locked_user</code> / <code>Secret123!</code>
+            <span class="cred-values"><code>locked_user</code> / <code>Secret123!</code></span>
             <button type="button" class="btn btn-xs btn-outline" data-fill="locked_user" data-testid="btn-autofill-locked">Auto Fill</button>
           </div>
         </div>
       </div>
 
       <!-- Registration Form Panel -->
-      <div id="registerPanel" class="auth-panel d-none" data-testid="panel-register">
+      <div id="registerPanel" class="auth-panel d-none" data-testid="panel-register" role="tabpanel" aria-labelledby="tabRegister">
         <div class="panel-header">
           <h2>Create Your Account</h2>
-          <p>Join NovaStore to experience fast checkout and track all orders.</p>
+          <p>Takes a minute. You'll be signed in straight away.</p>
         </div>
 
         <form id="registerForm" data-testid="form-register" novalidate>
           <div class="form-group">
             <label for="regFullName">Full Name</label>
-            <input 
-              type="text" 
-              id="regFullName" 
-              name="fullName" 
-              placeholder="John Doe" 
+            <input
+              type="text"
+              id="regFullName"
+              name="fullName"
+              placeholder="e.g. John Doe"
+              autocomplete="name"
               data-testid="input-reg-name"
               required
             >
@@ -147,11 +166,12 @@
 
           <div class="form-group">
             <label for="regEmail">Email Address</label>
-            <input 
-              type="email" 
-              id="regEmail" 
-              name="email" 
-              placeholder="user@example.com" 
+            <input
+              type="email"
+              id="regEmail"
+              name="email"
+              placeholder="user@example.com"
+              autocomplete="email"
               data-testid="input-reg-email"
               required
             >
@@ -160,11 +180,12 @@
 
           <div class="form-group">
             <label for="regPassword">Create Password</label>
-            <input 
-              type="password" 
-              id="regPassword" 
-              name="password" 
-              placeholder="At least 8 chars, 1 number, 1 symbol" 
+            <input
+              type="password"
+              id="regPassword"
+              name="password"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
               data-testid="input-reg-password"
               required
             >
@@ -173,11 +194,12 @@
 
           <div class="form-group">
             <label for="regConfirmPassword">Confirm Password</label>
-            <input 
-              type="password" 
-              id="regConfirmPassword" 
-              name="confirmPassword" 
-              placeholder="Repeat your password" 
+            <input
+              type="password"
+              id="regConfirmPassword"
+              name="confirmPassword"
+              placeholder="Repeat your password"
+              autocomplete="new-password"
               data-testid="input-reg-confirm-password"
               required
             >
@@ -186,7 +208,7 @@
 
           <div class="form-check">
             <input type="checkbox" id="regTerms" name="terms" data-testid="checkbox-reg-terms" required>
-            <label for="regTerms">I agree to the <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a></label>
+            <label for="regTerms">I agree to the <a href="#">Terms of Service</a> &amp; <a href="#">Privacy Policy</a></label>
           </div>
           <span class="field-error" id="regTermsError" data-testid="error-reg-terms"></span>
 
@@ -205,7 +227,7 @@
     </div>
   </footer>
 
-  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+  <div id="toastContainer" class="toast-container" data-testid="toast-container" aria-live="polite"></div>
 
   <script src="/js/app.js"></script>
   <script src="/js/auth.js"></script>

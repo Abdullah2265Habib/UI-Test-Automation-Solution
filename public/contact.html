@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - Contact & Feedback</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>NovaStore — Customer Care</title>
+  <meta name="theme-color" content="#1F1F1E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Header / Navigation -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="/index.html" class="brand-logo" data-testid="nav-brand">
-        <span class="logo-icon">⚡</span> NovaStore
+        <span class="logo-mark" aria-hidden="true"></span> NovaStore
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Primary">
         <ul class="nav-links">
           <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
           <li><a href="/products.html" data-testid="nav-link-products">Products</a></li>
-          <li><a href="/contact.html" class="active" data-testid="nav-link-contact">Contact</a></li>
+          <li><a href="/contact.html" class="active" aria-current="page" data-testid="nav-link-contact">Contact</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
         <div class="user-auth-status" id="userAuthStatus">
           <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
         </div>
-        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart">
-          <span class="cart-icon">🛒</span>
+        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart" aria-label="Shopping Cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
           <span class="cart-text">Cart</span>
           <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
         </a>
@@ -39,22 +42,22 @@
   <div class="catalog-banner">
     <div class="container">
       <h1 data-testid="page-title-contact">Customer Support & Inquiries</h1>
-      <p>Have an issue, feedback, or test inquiry? Submit your request using the form below.</p>
+      <p>Questions about an order, a return or a product? Write to us and we reply within 24 hours.</p>
     </div>
   </div>
 
-  <main class="container page-content contact-layout">
+  <main id="main" class="container page-content contact-layout">
     
     <!-- Contact Form Section -->
     <div class="contact-form-card" data-testid="contact-card">
       <h2>Send Us a Message</h2>
-      <p>Fill out the required information and our team will get back to you within 24 hours.</p>
+      <p>Fields marked * are required. We reply within 24 hours.</p>
 
       <!-- Feedback Alerts -->
-      <div id="contactSuccessAlert" class="alert alert-success d-none" data-testid="alert-contact-success">
+      <div id="contactSuccessAlert" class="alert alert-success d-none" data-testid="alert-contact-success" role="status">
         <strong>Thank you!</strong> Your support ticket <span id="ticketNumber" data-testid="ticket-number">#TK-1001</span> has been logged successfully.
       </div>
-      <div id="contactErrorAlert" class="alert alert-danger d-none" data-testid="alert-contact-error">
+      <div id="contactErrorAlert" class="alert alert-danger d-none" data-testid="alert-contact-error" role="alert">
         Please correct the errors indicated below.
       </div>
 
@@ -65,7 +68,7 @@
             <label for="contactFullName">Full Name *</label>
             <input 
               type="text" 
-              id="contactFullName" 
+              id="contactFullName" autocomplete="name" 
               name="fullName" 
               placeholder="e.g. Alex Morgan" 
               data-testid="input-contact-name"
@@ -78,7 +81,7 @@
             <label for="contactEmail">Email Address *</label>
             <input 
               type="email" 
-              id="contactEmail" 
+              id="contactEmail" autocomplete="email" 
               name="email" 
               placeholder="alex@example.com" 
               data-testid="input-contact-email"
@@ -113,12 +116,12 @@
         </div>
 
         <div class="form-group">
-          <label for="contactMessage">Message / Details * (Min 20 characters)</label>
+          <label for="contactMessage">Message * <span class="label-hint">(at least 20 characters)</span></label>
           <textarea 
             id="contactMessage" 
             name="message" 
             rows="5" 
-            placeholder="Please detail your request or test scenario observations..." 
+            placeholder="Tell us what happened, with an order number if you have one…" 
             data-testid="textarea-contact-message"
             required
           ></textarea>
@@ -143,12 +146,12 @@
     <!-- Contact Info / FAQ Column -->
     <div class="contact-info-card">
       <div class="info-block">
-        <h3>📍 Testing Headquarters</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Testing Headquarters</h3>
         <p>NovaStore QA Test Lab<br>Automated UI Testing Suite<br>Localhost Virtual Environment</p>
       </div>
 
       <div class="info-block">
-        <h3>📞 Direct Channels</h3>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Direct Channels</h3>
         <p><strong>Support Email:</strong> qa-support@novastore.local</p>
         <p><strong>Hotline:</strong> +1 (800) 555-NOVA</p>
         <p><strong>Hours:</strong> Mon - Fri: 9:00 AM - 6:00 PM EST</p>
@@ -159,9 +162,9 @@
         <h3>Frequently Asked Questions</h3>
 
         <div class="faq-item" data-testid="faq-item-1">
-          <button type="button" class="faq-toggle" data-testid="faq-toggle-1">
+          <button type="button" class="faq-toggle" aria-expanded="false" data-testid="faq-toggle-1">
             <span>How do I track my automated order?</span>
-            <span class="toggle-icon">+</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-content d-none" data-testid="faq-content-1">
             <p>Every checkout generates a unique Reference ID (e.g., ORD-73821) displayed on the order confirmation screen.</p>
@@ -169,9 +172,9 @@
         </div>
 
         <div class="faq-item" data-testid="faq-item-2">
-          <button type="button" class="faq-toggle" data-testid="faq-toggle-2">
+          <button type="button" class="faq-toggle" aria-expanded="false" data-testid="faq-toggle-2">
             <span>What promo codes are active for testing?</span>
-            <span class="toggle-icon">+</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-content d-none" data-testid="faq-content-2">
             <p>You can use <code>SAVE10</code> for 10% off or <code>TESTQA</code> for $25 off in the shopping cart.</p>
@@ -179,9 +182,9 @@
         </div>
 
         <div class="faq-item" data-testid="faq-item-3">
-          <button type="button" class="faq-toggle" data-testid="faq-toggle-3">
+          <button type="button" class="faq-toggle" aria-expanded="false" data-testid="faq-toggle-3">
             <span>Are test accounts persistent?</span>
-            <span class="toggle-icon">+</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-content d-none" data-testid="faq-content-3">
             <p>Accounts and cart state are maintained in browser LocalStorage. Clearing site data will reset them to default demo state.</p>
@@ -200,7 +203,7 @@
     </div>
   </footer>
 
-  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+  <div id="toastContainer" class="toast-container" data-testid="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="/js/app.js"></script>
@@ -218,10 +221,12 @@
           // Close all
           document.querySelectorAll('.faq-content').forEach(c => c.classList.add('d-none'));
           document.querySelectorAll('.toggle-icon').forEach(i => i.textContent = '+');
+          document.querySelectorAll('.faq-toggle').forEach(b => b.setAttribute('aria-expanded', 'false'));
 
           if (isClosed) {
             content.classList.remove('d-none');
             icon.textContent = '−';
+            btn.setAttribute('aria-expanded', 'true');
           }
         });
       });

@@ -121,7 +121,7 @@
       if (user) {
         statusEl.innerHTML = `
           <div class="user-menu" data-testid="user-nav-menu">
-            <span class="user-badge" data-testid="user-logged-in-name">👤 ${user.fullName || user.username}</span>
+            <span class="user-badge" data-testid="user-logged-in-name">${user.fullName || user.username}</span>
             <button type="button" class="btn btn-outline btn-sm" id="btnNavLogout" data-testid="btn-logout">Logout</button>
           </div>
         `;
@@ -176,7 +176,8 @@
         togglePwdBtn.addEventListener('click', () => {
           const type = loginPwdInput.getAttribute('type') === 'password' ? 'text' : 'password';
           loginPwdInput.setAttribute('type', type);
-          togglePwdBtn.textContent = type === 'password' ? '👁️' : '🙈';
+          togglePwdBtn.innerHTML = window.NovaApp.icon(type === 'password' ? 'eye' : 'eye-off');
+          togglePwdBtn.setAttribute('aria-pressed', type === 'text' ? 'true' : 'false');
         });
       }
 

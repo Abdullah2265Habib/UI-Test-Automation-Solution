@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Assertion failures (product defects)",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(AssertionError|Locator expected).*"
+  },
+  {
+    "name": "Timeouts (slow page or missing element)",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*Timeout.*"
+  },
+  {
+    "name": "Test data problems",
+    "matchedStatuses": ["failed", "broken"],
+    "messageRegex": ".*(No record|Worksheet|Database not found|Excel test data not found).*"
+  },
+  {
+    "name": "Broken tests (framework errors)",
+    "matchedStatuses": ["broken"]
+  }
+]

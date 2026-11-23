@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - Product Catalog & Search</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>NovaStore — Product Catalogue</title>
+  <meta name="theme-color" content="#1F1F1E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Header / Navigation -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="/index.html" class="brand-logo" data-testid="nav-brand">
-        <span class="logo-icon">⚡</span> NovaStore
+        <span class="logo-mark" aria-hidden="true"></span> NovaStore
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Primary">
         <ul class="nav-links">
           <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
-          <li><a href="/products.html" class="active" data-testid="nav-link-products">Products</a></li>
+          <li><a href="/products.html" class="active" aria-current="page" data-testid="nav-link-products">Products</a></li>
           <li><a href="/contact.html" data-testid="nav-link-contact">Contact</a></li>
         </ul>
       </nav>
@@ -27,8 +30,8 @@
         <div class="user-auth-status" id="userAuthStatus">
           <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
         </div>
-        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart">
-          <span class="cart-icon">🛒</span>
+        <a href="/cart.html" class="cart-pill" data-testid="nav-btn-cart" aria-label="Shopping Cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
           <span class="cart-text">Cart</span>
           <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
         </a>
@@ -40,18 +43,18 @@
   <div class="catalog-banner">
     <div class="container">
       <h1 data-testid="page-title-products">Product Catalog</h1>
-      <p>Browse our extensive selection with instant search, category filtering, and smart sorting.</p>
+      <p>Search, filter by department or price, and sort. Every entry lists its model number, rating and stock.</p>
     </div>
   </div>
 
   <!-- Main Catalog Area -->
-  <main class="container page-content catalog-layout">
-    
+  <main id="main" class="container page-content catalog-layout">
+
     <!-- Filter Sidebar -->
-    <aside class="catalog-sidebar" data-testid="catalog-filters-sidebar">
+    <aside class="catalog-sidebar" data-testid="catalog-filters-sidebar" aria-label="Filters">
       <div class="sidebar-block">
         <div class="sidebar-header">
-          <h3>Filters</h3>
+          <h2>Filters</h2>
           <button type="button" id="btnResetFilters" class="btn-text" data-testid="btn-reset-filters">Reset All</button>
         </div>
 
@@ -59,13 +62,15 @@
         <div class="filter-group">
           <label for="catalogSearchInput">Search Keywords</label>
           <div class="search-input-wrap">
-            <input 
-              type="text" 
-              id="catalogSearchInput" 
-              placeholder="Search products..." 
+            <input
+              type="text"
+              id="catalogSearchInput"
+              placeholder="Headphones, merino, lamp…"
               data-testid="input-search"
             >
-            <button type="button" id="btnCatalogSearch" class="btn-search-icon" data-testid="btn-search" aria-label="Search">🔍</button>
+            <button type="button" id="btnCatalogSearch" class="btn-search-icon" data-testid="btn-search" aria-label="Search">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            </button>
           </div>
         </div>
 
@@ -81,18 +86,23 @@
           </select>
         </div>
 
-        <!-- Price Range Filter -->
+        <!-- Price Range Filter: tuning scale -->
         <div class="filter-group">
-          <label for="priceMaxRange">Max Price: <span id="priceRangeDisplay" data-testid="price-range-display">$1000</span></label>
-          <input 
-            type="range" 
-            id="priceMaxRange" 
-            min="20" 
-            max="1000" 
-            step="10" 
-            value="1000" 
-            data-testid="range-price"
-          >
+          <label for="priceMaxRange">Max Price: <span id="priceRangeDisplay" class="tuning-readout" data-testid="price-range-display">$1000</span></label>
+          <div class="tuning-scale">
+            <input
+              type="range"
+              id="priceMaxRange"
+              min="20"
+              max="1000"
+              step="10"
+              value="1000"
+              data-testid="range-price"
+            >
+            <div class="tuning-numerals" aria-hidden="true">
+              <span>20</span><span>250</span><span>500</span><span>750</span><span>1000</span>
+            </div>
+          </div>
         </div>
 
         <!-- In Stock Only -->
@@ -115,10 +125,10 @@
     </aside>
 
     <!-- Catalog Main Results -->
-    <section class="catalog-results">
+    <section class="catalog-results" aria-label="Results">
       <!-- Toolbar: Sort and Count -->
       <div class="catalog-toolbar">
-        <div class="results-count" data-testid="products-count-wrapper">
+        <div class="results-count" data-testid="products-count-wrapper" aria-live="polite">
           Showing <span id="productsCount" data-testid="products-count">0</span> products
         </div>
 
@@ -145,10 +155,10 @@
 
       <!-- No Products Found State -->
       <div id="noProductsFound" class="empty-state d-none" data-testid="no-products-found">
-        <div class="empty-icon">🔎</div>
+        <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></div>
         <h3>No matching products found</h3>
-        <p>Try modifying your search keywords or clearing applied filters.</p>
-        <button type="button" class="btn btn-outline" id="btnClearSearch" data-testid="btn-clear-search">Clear Search & Filters</button>
+        <p>Nothing in the catalogue matches these filters. Try a broader keyword or raise the price limit.</p>
+        <button type="button" class="btn btn-outline" id="btnClearSearch" data-testid="btn-clear-search">Clear Search &amp; Filters</button>
       </div>
 
     </section>
@@ -159,7 +169,7 @@
   <div id="quickViewModal" class="modal-backdrop d-none" data-testid="modal-quick-view" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-content">
-        <button type="button" class="btn-close-modal" id="btnCloseQuickView" data-testid="btn-close-modal" aria-label="Close modal">&times;</button>
+        <button type="button" class="btn-close-modal" id="btnCloseQuickView" data-testid="btn-close-modal" aria-label="Close modal"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
         <div class="modal-body" id="quickViewContent" data-testid="quick-view-content">
           <!-- Filled dynamically -->
         </div>
@@ -174,7 +184,7 @@
     </div>
   </footer>
 
-  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+  <div id="toastContainer" class="toast-container" data-testid="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="/js/app.js"></script>

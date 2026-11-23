@@ -1,0 +1,8 @@
+playwright>=1.65
+pytest>=9.0
+pytest-playwright>=0.10
+pytest-bdd>=9.0
+allure-pytest-bdd>=2.16
+openpyxl>=3.1
+redis>=8.0
+fakeredis>=2.41

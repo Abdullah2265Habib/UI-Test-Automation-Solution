@@ -182,28 +182,30 @@
       // Render Item Rows
       itemsList.innerHTML = items.map(item => {
         const itemTotal = item.price * item.quantity;
+        const art = window.NovaProducts && window.NovaProducts.getArt ? window.NovaProducts.getArt(item.id) : '';
+        const model = window.NovaProducts && window.NovaProducts.getModelNo ? window.NovaProducts.getModelNo(item.id) + ' · ' : '';
         return `
           <div class="cart-item-row" data-testid="cart-item-${item.id}">
             <div class="cart-item-info">
-              <span class="cart-item-icon">${item.icon || '📦'}</span>
+              <span class="cart-item-icon" aria-hidden="true">${art}</span>
               <div class="cart-item-details">
                 <h4 data-testid="cart-item-title-${item.id}">${item.title}</h4>
-                <span>${item.category || 'Product'}</span>
+                <span>${model}${item.category || 'Product'}</span>
               </div>
             </div>
             <div data-testid="cart-item-price-${item.id}">
               ${window.NovaApp.formatCurrency(item.price)}
             </div>
             <div class="cart-qty-ctrl">
-              <button type="button" class="btn-qty-minus" data-id="${item.id}" data-testid="btn-decrease-qty-${item.id}">-</button>
-              <input type="text" readonly value="${item.quantity}" data-testid="input-qty-${item.id}">
-              <button type="button" class="btn-qty-plus" data-id="${item.id}" data-testid="btn-increase-qty-${item.id}">+</button>
+              <button type="button" class="btn-qty-minus" data-id="${item.id}" data-testid="btn-decrease-qty-${item.id}" aria-label="Decrease quantity of ${item.title}">${window.NovaApp.icon('minus', 'icon-sm')}</button>
+              <input type="text" readonly value="${item.quantity}" data-testid="input-qty-${item.id}" aria-label="Quantity of ${item.title}">
+              <button type="button" class="btn-qty-plus" data-id="${item.id}" data-testid="btn-increase-qty-${item.id}" aria-label="Increase quantity of ${item.title}">${window.NovaApp.icon('plus', 'icon-sm')}</button>
             </div>
             <div data-testid="cart-item-subtotal-${item.id}">
               <strong>${window.NovaApp.formatCurrency(itemTotal)}</strong>
             </div>
             <div>
-              <button type="button" class="btn-remove-item" data-id="${item.id}" data-testid="btn-remove-item-${item.id}" title="Remove item">&times;</button>
+              <button type="button" class="btn-remove-item" data-id="${item.id}" data-testid="btn-remove-item-${item.id}" title="Remove item" aria-label="Remove ${item.title}">${window.NovaApp.icon('x')}</button>
             </div>
           </div>
         `;

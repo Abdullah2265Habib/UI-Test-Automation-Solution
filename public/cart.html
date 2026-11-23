@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaStore - Shopping Cart</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <title>NovaStore — Shopping Cart</title>
+  <meta name="theme-color" content="#1F1F1E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Header / Navigation -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="/index.html" class="brand-logo" data-testid="nav-brand">
-        <span class="logo-icon">⚡</span> NovaStore
+        <span class="logo-mark" aria-hidden="true"></span> NovaStore
       </a>
-      <nav class="main-nav">
+      <nav class="main-nav" aria-label="Primary">
         <ul class="nav-links">
           <li><a href="/index.html" data-testid="nav-link-home">Home</a></li>
           <li><a href="/products.html" data-testid="nav-link-products">Products</a></li>
@@ -27,8 +30,8 @@
         <div class="user-auth-status" id="userAuthStatus">
           <a href="/login.html" class="btn btn-outline" data-testid="nav-btn-login">Sign In</a>
         </div>
-        <a href="/cart.html" class="cart-pill active" data-testid="nav-btn-cart">
-          <span class="cart-icon">🛒</span>
+        <a href="/cart.html" class="cart-pill active" aria-current="page" data-testid="nav-btn-cart" aria-label="Shopping Cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg>
           <span class="cart-text">Cart</span>
           <span class="cart-badge" id="cartCountBadge" data-testid="nav-cart-count">0</span>
         </a>
@@ -37,7 +40,7 @@
   </header>
 
   <!-- Page Content -->
-  <main class="container page-content">
+  <main id="main" class="container page-content">
     <div class="page-title-row">
       <h1 data-testid="page-title-cart">Shopping Cart</h1>
       <button type="button" class="btn-text text-danger" id="btnClearCart" data-testid="btn-clear-cart">Clear Cart</button>
@@ -45,18 +48,18 @@
 
     <!-- Empty Cart Notification -->
     <div id="emptyCartView" class="empty-state d-none" data-testid="empty-cart-message">
-      <div class="empty-icon">🛒</div>
+      <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"></use></svg></div>
       <h2>Your cart is currently empty</h2>
-      <p>Looks like you haven't added any products to your bag yet.</p>
+      <p>Nothing on the order form yet. The catalogue has ten objects waiting.</p>
       <a href="/products.html" class="btn btn-primary btn-lg" data-testid="btn-shop-now">Explore Products</a>
     </div>
 
     <!-- Cart Layout (Items + Summary) -->
     <div id="activeCartView" class="cart-layout" data-testid="cart-layout">
-      
+
       <!-- Items Table / List -->
-      <section class="cart-items-section" data-testid="cart-items-section">
-        <div class="cart-table-header">
+      <section class="cart-items-section" data-testid="cart-items-section" aria-label="Items in your cart">
+        <div class="cart-table-header" aria-hidden="true">
           <span class="col-item">Product</span>
           <span class="col-price">Price</span>
           <span class="col-qty">Quantity</span>
@@ -70,7 +73,7 @@
       </section>
 
       <!-- Cart Summary / Order Totals -->
-      <aside class="cart-summary-section">
+      <aside class="cart-summary-section" aria-label="Order summary">
         <div class="summary-card" data-testid="cart-summary-card">
           <h3>Order Summary</h3>
 
@@ -78,15 +81,15 @@
           <div class="coupon-box">
             <label for="couponInput">Have a promo coupon?</label>
             <div class="coupon-input-wrap">
-              <input 
-                type="text" 
-                id="couponInput" 
-                placeholder="e.g. SAVE10 or TESTQA" 
+              <input
+                type="text"
+                id="couponInput"
+                placeholder="e.g. SAVE10 or TESTQA"
                 data-testid="input-coupon"
               >
               <button type="button" id="btnApplyCoupon" class="btn btn-outline" data-testid="btn-apply-coupon">Apply</button>
             </div>
-            <div id="couponMessage" class="feedback-msg" data-testid="coupon-feedback"></div>
+            <div id="couponMessage" class="feedback-msg" data-testid="coupon-feedback" role="status" aria-live="polite"></div>
           </div>
 
           <div class="summary-rows">
@@ -115,10 +118,12 @@
 
           <a href="/checkout.html" class="btn btn-primary btn-block btn-lg" id="btnProceedCheckout" data-testid="btn-proceed-checkout">
             Proceed to Checkout
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </a>
 
           <div class="security-guarantee">
-            <span>🔒 Safe & Secure Checkout Guarantee</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <span>Safe &amp; Secure Checkout Guarantee</span>
           </div>
         </div>
       </aside>
@@ -133,7 +138,7 @@
     </div>
   </footer>
 
-  <div id="toastContainer" class="toast-container" data-testid="toast-container"></div>
+  <div id="toastContainer" class="toast-container" data-testid="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="/js/app.js"></script>
