@@ -1,7 +1,6 @@
 """Step definitions for features/contact_and_home.feature."""
 from __future__ import annotations
 
-from playwright.sync_api import expect
 from pytest_bdd import given, parsers, scenarios, then, when
 
 from pages.contact_page import ContactPage
@@ -46,7 +45,7 @@ def contact_result(contact_page: ContactPage, data_manager, case: str, source: s
         contact_page.expect_success()
     else:
         contact_page.expect_error()
-        expect(contact_page.tid("error-contact-message")).to_have_text("Message must be at least 20 characters.")
+        contact_page.expect_message_error("Message must be at least 20 characters.")
 
 
 @when(parsers.parse('I type "{text}" into the contact message'))

@@ -17,9 +17,9 @@ Feature: Home page, newsletter and customer care
     Then the newsletter feedback says "<feedback>"
 
     Examples:
-      | email            | feedback                                  |
-      | shopper@mail.com | Successfully subscribed!                  |
-      | not-an-email     | Please provide a valid email address.     |
+      | email                   | feedback                              |
+      | abdullah@example.pk     | Successfully subscribed!              |
+      | not-an-email            | Please provide a valid email address. |
 
   @datadriven
   Scenario Outline: Contact form submission "<case>" read from <source>

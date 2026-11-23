@@ -3,7 +3,7 @@
   "private": true,
   "description": "Allure 3 report tooling for the Python test suite (no Java needed)",
   "scripts": {
-    "report": "allure generate reports/allure-results --output reports/allure-report",
+    "report": "allure generate reports/allure-results --clean --output reports/allure-report",
     "report:open": "allure open reports/allure-report"
   },
   "devDependencies": {

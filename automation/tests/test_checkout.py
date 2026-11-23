@@ -20,10 +20,7 @@ def fill_shipping(checkout_page: CheckoutPage, data_manager, customer: str, sour
 
 @when(parsers.parse('I pay as "{customer}" from "{source}" specifies'))
 def pay(checkout_page: CheckoutPage, data_manager, customer: str, source: str):
-    row = data_manager.get("customers", customer, source)
-    checkout_page.choose_payment(row["payment"])
-    if row["payment"] == "card":
-        checkout_page.fill_card(row)
+    checkout_page.pay_as(data_manager.get("customers", customer, source))
 
 
 @when("I place the order")
@@ -36,12 +33,12 @@ def order_confirmed(checkout_page: CheckoutPage, data_manager, ctx, customer: st
     row = data_manager.get("customers", customer, source)
     ctx["order_id"] = checkout_page.expect_confirmation(f"{row['first_name']} {row['last_name']}",
                                                         row["payment_label"])
+    checkout_page.expect_delivery_address(row)
 
 
 @then("my cart has been emptied")
 def cart_emptied(checkout_page: CheckoutPage):
-    stored = checkout_page.page.evaluate("() => localStorage.getItem('novastore_cart_items')")
-    assert stored in (None, "[]"), f"Cart still holds {stored}"
+    checkout_page.expect_cart_emptied()
 
 
 @then("the checkout error alert is shown")

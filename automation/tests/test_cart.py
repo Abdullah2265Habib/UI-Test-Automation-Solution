@@ -1,7 +1,6 @@
 """Step definitions for features/cart.feature."""
 from __future__ import annotations
 
-from playwright.sync_api import expect
 from pytest_bdd import parsers, scenarios, then, when
 
 from pages.cart_page import CartPage
@@ -40,17 +39,12 @@ def apply_coupon(cart_page: CartPage, data_manager, ctx, coupon: str, source: st
 def coupon_feedback(cart_page: CartPage, data_manager, coupon: str, source: str):
     row = data_manager.get("coupons", coupon, source)
     cart_page.expect_coupon_feedback(row["feedback"])
-    discount_row = cart_page.tid("cart-discount-row")
-    if row["valid"] == "yes":
-        expect(discount_row).to_be_visible()
-        expect(discount_row).to_contain_text(row["discount_name"])
-    else:
-        expect(discount_row).to_be_hidden()
+    cart_page.expect_discount(row["discount_name"] if row["valid"] == "yes" else None)
 
 
 @then(parsers.parse("the shipping charge is {amount}"))
 def shipping_charge(cart_page: CartPage, amount: str):
-    expect(cart_page.tid("cart-shipping")).to_have_text(f"${amount}")
+    cart_page.expect_shipping(f"${amount}")
 
 
 @when("I clear the cart")
