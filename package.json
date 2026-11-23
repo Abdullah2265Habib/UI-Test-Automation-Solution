@@ -1,0 +1,18 @@
+{
+  "name": "ui-test-automation-solution-app",
+  "version": "1.0.0",
+  "description": "E-Commerce web application for UI Test Automation and BDD testing with Playwright",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "e-commerce",
+    "test-automation",
+    "playwright",
+    "bdd",
+    "testing"
+  ],
+  "author": "Abdullah Habib & Group Partner",
+  "license": "MIT"
+}
