@@ -10,7 +10,7 @@ Feature: Sign in and registration
   @smoke @datadriven
   Scenario Outline: Sign in with the <account> account read from <source>
     When I sign in as the "<account>" user from "<source>"
-    Then I see the sign-in result expected for "<account>" in "<source>"
+    Then I see the light result expected for "<account>" in "<source>"
 
     Examples: one account per data source
       | account        | source   |
