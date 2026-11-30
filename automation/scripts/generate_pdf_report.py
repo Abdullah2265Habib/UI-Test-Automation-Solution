@@ -46,7 +46,7 @@ def parse_results(results_dir: Path) -> list[dict]:
     json_files = list(results_dir.glob("*-result.json"))
     log.info("Found %d test result JSON files in %s", len(json_files), results_dir)
 
-    for path in sorted(json_files, key=os.path.getmtime):
+    for path in json_files:
         try:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -54,15 +54,26 @@ def parse_results(results_dir: Path) -> list[dict]:
             log.warning("Could not parse %s: %s", path.name, e)
             continue
 
-        name = data.get("name", "Unnamed Scenario")
-        labels = {l.get("name"): l.get("value") for l in data.get("labels", [])}
-        feature = labels.get("feature", "Other Features")
-        browser = labels.get("browser", labels.get("tag", "chromium"))
-        
-        # Deduplication key: keeps the most recent execution per scenario & browser
-        key = f"{feature}::{name}::{browser}"
-        latest_scenarios[key] = data
+        # Use historyId for deduplication — it uniquely identifies each test case
+        # including its parametrization, so Scenario Outline expansions get
+        # separate keys.  Fall back to feature::name::browser when historyId is
+        # absent (shouldn't happen with Allure, but be safe).
+        history_id = data.get("historyId")
+        if history_id:
+            key = history_id
+        else:
+            name = data.get("name", "Unnamed Scenario")
+            labels = {l.get("name"): l.get("value") for l in data.get("labels", [])}
+            feature = labels.get("feature", "Other Features")
+            browser = labels.get("browser", labels.get("tag", "chromium"))
+            key = f"{feature}::{name}::{browser}"
 
+        # Keep only the latest execution per key (highest 'start' timestamp)
+        existing = latest_scenarios.get(key)
+        if existing is None or data.get("start", 0) > existing.get("start", 0):
+            latest_scenarios[key] = data
+
+    log.info("Deduplicated to %d unique scenarios", len(latest_scenarios))
     return list(latest_scenarios.values())
 
 
@@ -83,8 +94,7 @@ def format_os_display(env_val: str) -> str:
 def generate_html(scenarios: list[dict], env_data: dict[str, str], results_dir: Path) -> str:
     total = len(scenarios)
     passed = sum(1 for s in scenarios if s.get("status") == "passed")
-    failed = sum(1 for s in scenarios if s.get("status") == "failed")
-    broken = sum(1 for s in scenarios if s.get("status") == "broken")
+    failed = sum(1 for s in scenarios if s.get("status") in ("failed", "broken"))
     skipped = sum(1 for s in scenarios if s.get("status") == "skipped")
     os_display = format_os_display(env_data.get('Platform', ''))
     
@@ -106,7 +116,7 @@ def generate_html(scenarios: list[dict], env_data: dict[str, str], results_dir: 
     for feat_name, feat_scenarios in features.items():
         f_total = len(feat_scenarios)
         f_passed = sum(1 for s in feat_scenarios if s.get("status") == "passed")
-        f_failed = sum(1 for s in feat_scenarios if s.get("status") == "failed")
+        f_failed = sum(1 for s in feat_scenarios if s.get("status") in ("failed", "broken"))
         f_rate = round((f_passed / f_total * 100), 1) if f_total > 0 else 0
         status_badge = f'<span class="badge badge-pass">{f_passed}/{f_total} Passed</span>' if f_failed == 0 else f'<span class="badge badge-fail">{f_failed} Failed</span>'
         
