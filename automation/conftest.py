@@ -199,3 +199,10 @@ def pytest_sessionfinish(session, exitstatus):
             f"Data.Redis={settings.REDIS_URL} (mode {settings.REDIS_MODE})",
         ]) + "\n", encoding="utf-8")
     shutil.copyfile(Path(__file__).parent / "config" / "allure_categories.json", results / "categories.json")
+
+    # Generate single consolidated executive PDF report
+    try:
+        from scripts.generate_pdf_report import build_pdf
+        build_pdf()
+    except Exception as exc:
+        log.warning("Could not auto-generate PDF report: %s", exc)

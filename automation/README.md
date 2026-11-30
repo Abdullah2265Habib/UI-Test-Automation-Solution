@@ -33,6 +33,11 @@ The suite starts `node server.js` itself if nothing answers at http://localhost:
 ## Report
 
 ```bash
+# 1. Single consolidated PDF report (executive summary + metrics + tables)
+python scripts/generate_pdf_report.py   # writes reports/NovaStore_Test_Report.pdf
+npm run report:pdf                      # shortcut
+
+# 2. Allure 3 Interactive Web Report
 npm run report        # reports/allure-results -> reports/allure-report
 npm run report:open   # serve it in the browser
 ```
