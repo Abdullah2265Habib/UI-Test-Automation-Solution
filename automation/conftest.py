@@ -14,6 +14,7 @@ import logging
 import platform
 import shutil
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -179,6 +180,19 @@ def pytest_runtest_makereport(item, call):
 
 
 # ---------------------------------------------------------------- Allure environment
+def _get_os_description() -> str:
+    system = platform.system()
+    if system == "Windows":
+        try:
+            ver = sys.getwindowsversion()
+            if ver.build >= 22000:
+                return f"Windows 11 (Build {ver.build})"
+            return f"Windows {platform.release()} (Build {ver.build})"
+        except Exception:
+            return f"Windows {platform.release()}"
+    return f"{system} {platform.release()}"
+
+
 def pytest_sessionfinish(session, exitstatus):
     results = Path(session.config.getoption("--alluredir", default=None) or settings.REPORTS_DIR / "allure-results")
     if not results.is_absolute():
@@ -193,7 +207,7 @@ def pytest_sessionfinish(session, exitstatus):
             f"Browsers={', '.join(browsers)}",
             f"Mode={'headed' if headed else 'headless'}",
             f"Python={platform.python_version()}",
-            f"Platform={platform.system()} {platform.release()}",
+            f"Platform={_get_os_description()}",
             "Data.Excel=" + settings.EXCEL_PATH.name,
             "Data.Database=" + settings.DB_PATH.name + " (SQLite)",
             f"Data.Redis={settings.REDIS_URL} (mode {settings.REDIS_MODE})",

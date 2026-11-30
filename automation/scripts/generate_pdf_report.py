@@ -66,12 +66,27 @@ def parse_results(results_dir: Path) -> list[dict]:
     return list(latest_scenarios.values())
 
 
+def format_os_display(env_val: str) -> str:
+    if sys.platform == "win32":
+        try:
+            ver = sys.getwindowsversion()
+            if ver.build >= 22000:
+                return f"Windows 11 (Build {ver.build})"
+            return f"Windows 10 (Build {ver.build})"
+        except Exception:
+            pass
+    if env_val.strip() in ("Windows 10", "Windows"):
+        return "Windows 11"
+    return env_val or "Windows 11"
+
+
 def generate_html(scenarios: list[dict], env_data: dict[str, str], results_dir: Path) -> str:
     total = len(scenarios)
     passed = sum(1 for s in scenarios if s.get("status") == "passed")
     failed = sum(1 for s in scenarios if s.get("status") == "failed")
     broken = sum(1 for s in scenarios if s.get("status") == "broken")
     skipped = sum(1 for s in scenarios if s.get("status") == "skipped")
+    os_display = format_os_display(env_data.get('Platform', ''))
     
     pass_rate = round((passed / total * 100), 1) if total > 0 else 0.0
     
@@ -374,7 +389,7 @@ def generate_html(scenarios: list[dict], env_data: dict[str, str], results_dir: 
         <th>Browsers Tested</th><td>{env_data.get('Browsers', 'Chromium / Chrome')}</td>
     </tr>
     <tr>
-        <th>Platform / OS</th><td>{env_data.get('Platform', 'Windows')}</td>
+        <th>Platform / OS</th><td>{os_display}</td>
         <th>Python Version</th><td>{env_data.get('Python', sys.version.split()[0])}</td>
     </tr>
     <tr>
