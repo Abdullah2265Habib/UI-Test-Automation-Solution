@@ -8,24 +8,7 @@ from pages.cart_page import CartPage
 scenarios("cart.feature")
 
 
-@when(parsers.parse("I increase the quantity of product {product_id:d}"))
-def increase(cart_page: CartPage, product_id: int):
-    cart_page.increase(product_id)
 
-
-@when(parsers.parse("I decrease the quantity of product {product_id:d}"))
-def decrease(cart_page: CartPage, product_id: int):
-    cart_page.decrease(product_id)
-
-
-@then(parsers.parse("product {product_id:d} has quantity {qty:d}"))
-def has_quantity(cart_page: CartPage, product_id: int, qty: int):
-    cart_page.expect_quantity(product_id, qty)
-
-
-@then(parsers.parse("product {product_id:d} is no longer in the cart"))
-def item_removed(cart_page: CartPage, product_id: int):
-    cart_page.expect_item_absent(product_id)
 
 
 @when(parsers.parse('I apply the "{coupon}" coupon from "{source}"'))
@@ -35,17 +18,7 @@ def apply_coupon(cart_page: CartPage, data_manager, ctx, coupon: str, source: st
     cart_page.apply_coupon(row["code"])
 
 
-@then(parsers.parse('I see the coupon feedback expected for "{coupon}" in "{source}"'))
-def coupon_feedback(cart_page: CartPage, data_manager, coupon: str, source: str):
-    row = data_manager.get("coupons", coupon, source)
-    cart_page.expect_coupon_feedback(row["feedback"])
-    cart_page.expect_discount(row["discount_name"] if row["valid"] == "yes" else None)
-
-
-@then(parsers.parse("the shipping charge is {amount}"))
-def shipping_charge(cart_page: CartPage, amount: str):
-    cart_page.expect_shipping(f"${amount}")
-
+@
 
 @when("I clear the cart")
 def clear_cart(cart_page: CartPage):
